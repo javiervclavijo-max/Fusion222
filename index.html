@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Fusion 222 — CRM's, sistemas y apps a la medida</title>
+  <meta name="description" content="Fusion 222 crea CRM's, sistemas, tiendas en línea y aplicaciones a la medida de tu negocio. Conoce los proyectos que ya construimos." />
+  <meta name="theme-color" content="#14132B" />
+  <meta property="og:title" content="Fusion 222 — CRM's, sistemas y apps a la medida" />
+  <meta property="og:description" content="Unimos tu negocio con la tecnología: sistemas propios, hechos a tu medida." />
+  <meta property="og:image" content="https://fusion222.com/assets/fusion222-icono-app.png" />
+  <meta property="og:url" content="https://fusion222.com/" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://fusion222.com/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --noche:#14132B; --noche2:#1D1B3D; --violeta:#5B3DF5; --violeta2:#7C63FF; --cian:#22D3EE; --lavanda:#A78BFA;
+      --nube:#F5F4FF; --ink:#4B2FE0; --tx:#16161D; --muted:#5E6170; --line:rgba(20,19,43,.12);
+      --radius:26px; --ease:cubic-bezier(.2,.8,.2,1);
+      --fd:"Sora",system-ui,sans-serif; --ft:"Inter",system-ui,sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;background:var(--nube)}
+    body{font-family:var(--ft);color:var(--tx);background:var(--nube);line-height:1.6;font-size:16px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    .shell{width:min(1180px,100% - 48px);margin:0 auto}
+    .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--ink);margin-bottom:14px}
+    h1,h2,h3,h4{font-family:var(--fd);letter-spacing:-.025em;line-height:1.05}
+    h2{font-size:clamp(34px,5vw,58px);font-weight:600;margin-bottom:18px}
+    h2 span,h2 em{font-style:normal;color:var(--violeta)}
+    .lead{font-size:18px;color:var(--muted);max-width:640px}
+    .btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:14px;padding:15px 22px;font:600 15px var(--ft);text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--violeta);color:#fff;box-shadow:0 10px 30px rgba(91,61,245,.35)}
+    .btn-primary:hover{background:#4E31E6}
+    .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
+    .btn-light{background:#fff;color:var(--noche)}
+    .arrow{transition:transform .2s} .btn:hover .arrow{transform:translate(2px,-2px)}
+    section{padding:110px 0;position:relative}
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+    .reveal.in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+    /* Header */
+    #header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+    #header.scrolled{background:rgba(245,244,255,.92);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+    .nav{display:flex;align-items:center;gap:28px;height:78px}
+    .brand{display:block;flex:none;width:168px}
+    .brand img{width:100%;height:auto}
+    .brand .logo-light{display:none}
+    #header.scrolled .brand .logo-dark{display:none} #header.scrolled .brand .logo-light{display:block}
+    .nav-links{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500}
+    .nav-links a{text-decoration:none;color:rgba(255,255,255,.82);transition:color .2s}
+    .nav-links a:hover{color:#fff}
+    #header.scrolled .nav-links a{color:var(--tx)} #header.scrolled .nav-links a:hover{color:var(--violeta)}
+    .nav-cta{padding:11px 18px;font-size:14px}
+    .menu-toggle{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer}
+    #header.scrolled .menu-toggle{color:var(--noche);border-color:var(--line);background:#fff}
+    .mobile-menu{position:fixed;inset:78px 0 auto;z-index:49;background:var(--noche);display:none;flex-direction:column;padding:12px 24px 24px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+    .mobile-menu a{color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);font-weight:500}
+    .mobile-menu a:last-child{border:0;color:var(--cian)}
+    body.menu-open .mobile-menu{display:flex}
+
+    /* Hero */
+    .hero{background:var(--noche);color:#fff;padding:170px 0 120px;overflow:hidden}
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%)}
+    .hero::before{content:"";position:absolute;right:-180px;top:-140px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.28),transparent 66%)}
+    .hero::after{content:"";position:absolute;left:-200px;bottom:-260px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(91,61,245,.42),transparent 66%)}
+    .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+    .hero .eyebrow{color:var(--cian)}
+    .hero-tags{font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.55);margin-bottom:22px;font-weight:600}
+    .display{font-size:clamp(42px,6.2vw,80px);font-weight:600;margin-bottom:26px}
+    .display span{display:block;background:linear-gradient(90deg,var(--violeta2),var(--cian));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{font-size:18px;color:rgba(255,255,255,.75);max-width:540px;margin-bottom:34px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .scroll-note{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);z-index:1}
+    /* Maqueta de sistema */
+    .mock{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:14px;backdrop-filter:blur(8px);box-shadow:0 40px 80px rgba(0,0,0,.35);transform:rotate(-2deg);animation:flota 7s ease-in-out infinite}
+    @keyframes flota{50%{transform:rotate(-2deg) translateY(-10px)}}
+    @media (prefers-reduced-motion:reduce){.mock{animation:none}}
+    .mock-bar{display:flex;gap:6px;padding:4px 6px 12px}
+    .mock-bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}
+    .mock-body{display:grid;grid-template-columns:110px 1fr;gap:12px}
+    .mock-side{background:rgba(0,0,0,.25);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:6px;font-size:11px;color:rgba(255,255,255,.6)}
+    .mock-side img{width:26px;margin-bottom:10px}
+    .mock-side span{padding:6px 8px;border-radius:8px} .mock-side span.on{background:rgba(255,255,255,.1);color:#fff}
+    .mock-main{display:flex;flex-direction:column;gap:12px}
+    .mock-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .mock-kpi{background:#fff;border-radius:12px;padding:10px;color:var(--muted);font-size:10px}
+    .mock-kpi b{display:block;font-family:var(--fd);color:var(--noche);font-size:19px}
+    .mock-kpi i{display:block;height:4px;border-radius:2px;margin-top:6px}
+    .mock-chart{background:#fff;border-radius:12px;height:130px;display:flex;align-items:flex-end;gap:8px;padding:12px}
+    .mock-chart span{flex:1;border-radius:6px 6px 2px 2px}
+    .mock-row{background:rgba(255,255,255,.9);border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;font-size:11px;color:var(--noche)}
+    .mock-row em{font-style:normal;color:#0E9F6E;font-weight:600}
+
+    /* Nosotros */
+    .trust-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+    .stat{border-top:2px solid var(--violeta);padding-top:14px}
+    .stat strong{display:block;font-family:var(--fd);font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1}
+    .stat small{font-size:13px;color:var(--muted)}
+    .brand-panel{background:var(--noche);color:#fff;border-radius:var(--radius);padding:38px;position:relative;overflow:hidden}
+    .brand-panel::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.3),transparent 70%)}
+    .brand-panel>img{width:220px;margin-bottom:30px;position:relative;z-index:1}
+    .brand-panel .q{font-family:var(--fd);font-size:22px;line-height:1.35;margin-bottom:26px;position:relative;z-index:1}
+    .brand-panel .q b{color:var(--cian);font-weight:600}
+    .tres{display:grid;gap:10px;position:relative;z-index:1}
+    .tres div{display:flex;gap:14px;align-items:baseline;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;font-size:14px;color:rgba(255,255,255,.72)}
+    .tres b{font-family:var(--fd);color:#fff;font-size:15px;min-width:92px}
+
+    /* Antes / después */
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .panel{border-radius:var(--radius);padding:40px;display:flex;flex-direction:column;gap:26px;min-height:380px}
+    .panel.dark{background:#E9E8F3}
+    .panel.light{background:var(--noche);color:#fff}
+    .panel h3{font-size:clamp(26px,3vw,36px);font-weight:600}
+    .panel .eyebrow{margin-bottom:10px}
+    .panel.dark .eyebrow{color:var(--muted)} .panel.light .eyebrow{color:var(--cian)}
+    .items{display:grid;gap:12px;margin-top:auto}
+    .item{display:flex;gap:12px;align-items:center;font-size:15px;padding:12px 0;border-bottom:1px solid var(--line)}
+    .panel.light .item{border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.85)}
+    .dot{width:9px;height:9px;border-radius:50%;flex:none;background:#B8B6CC}
+    .panel.light .dot{background:var(--cian);box-shadow:0 0 0 4px rgba(34,211,238,.18)}
+
+    /* Servicios */
+    .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:50px;flex-wrap:wrap}
+    .head .lead{max-width:460px}
+    .servicios{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .serv{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;transition:transform .3s var(--ease),box-shadow .3s}
+    .serv:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(20,19,43,.08)}
+    .serv .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:20px;background:var(--nube);color:var(--violeta)}
+    .serv .ic svg{width:24px;height:24px}
+    .serv h3{font-size:21px;font-weight:600;margin-bottom:8px}
+    .serv p{color:var(--muted);font-size:15px}
+    .serv small{display:block;margin-top:16px;font-size:12px;color:var(--ink);font-weight:600}
+
+    /* Método */
+    .method{background:var(--noche);color:#fff;overflow:hidden}
+    .method .eyebrow{color:var(--cian)}
+    .method .lead{color:rgba(255,255,255,.7)}
+    .method h2 span{color:var(--cian)}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px;counter-reset:s}
+    .step{border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:32px;background:rgba(255,255,255,.04);position:relative}
+    .step-num{font-family:var(--fd);font-size:58px;font-weight:300;line-height:1;background:linear-gradient(90deg,var(--violeta2),var(--cian));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .step h4{font-size:24px;font-weight:600;margin:18px 0 8px}
+    .step p{color:rgba(255,255,255,.68);font-size:15px}
+    .step ul{list-style:none;margin-top:16px;display:grid;gap:6px;font-size:14px;color:rgba(255,255,255,.75)}
+    .step li::before{content:"→ ";color:var(--cian)}
+
+    /* Portafolio */
+    .port{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+    .proj{grid-column:span 2;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s}
+    .proj.big{grid-column:span 3}
+    .proj:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(20,19,43,.1)}
+    .plate{height:190px;display:flex;align-items:center;justify-content:center;gap:18px;padding:26px;background:#fff;border-bottom:1px solid var(--line)}
+    .plate img{max-height:100%;max-width:78%;object-fit:contain}
+    .plate.demo{position:relative;padding:0;border:0;border-bottom:1px solid var(--line);cursor:pointer;overflow:hidden;width:100%;background:var(--noche)}
+    .plate.demo .poster{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:top left;opacity:.85;transition:transform .5s var(--ease),opacity .3s}
+    .plate.demo:hover .poster{transform:scale(1.04);opacity:1}
+    .plate.demo .badge{position:absolute;left:12px;top:12px;width:44px;height:auto;max-width:none;background:#fff;border-radius:10px;padding:5px}
+    .plate.demo .play{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:var(--violeta);box-shadow:0 0 0 10px rgba(91,61,245,.25),0 12px 30px rgba(0,0,0,.35);transition:transform .2s}
+    .plate.demo .play::after{content:"";position:absolute;left:26px;top:20px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+    .plate.demo:hover .play{transform:scale(1.08)}
+    .plate.demo .dur{position:absolute;right:12px;bottom:12px;background:rgba(20,19,43,.85);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:20px}
+    .proj.wide{grid-column:1/-1;display:grid;grid-template-columns:1.75fr 1fr;background:var(--noche);color:#fff;border:0;scroll-margin-top:96px}
+    .proj.wide .vid{position:relative;background:#000;aspect-ratio:16/9}
+    .proj.wide video{width:100%;height:100%;display:block;object-fit:cover}
+    .proj.wide .live{position:absolute;right:14px;top:14px;background:rgba(20,19,43,.85);color:#fff;font-size:12px;font-weight:600;padding:5px 11px;border-radius:20px}
+    .proj.wide .live{color:var(--cian)}
+    .proj.wide .body{justify-content:center;padding:34px}
+    .proj.wide .tipo{color:var(--cian)} .proj.wide p{color:rgba(255,255,255,.7)}
+    .pasos-demo{list-style:none;display:grid;gap:12px;margin-top:8px;counter-reset:p}
+    .proj .pasos-demo li{font-size:14px;color:rgba(255,255,255,.75);padding-left:38px;position:relative;line-height:1.5}
+    .proj .pasos-demo li::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--violeta),var(--cian));font:700 12px var(--fd);color:#fff}
+    .pasos-demo b{display:block;color:#fff;font-family:var(--fd);font-size:15px}
+    @media (max-width:1000px){.proj.wide{grid-template-columns:1fr}}
+    .plate.duo{gap:8px;padding:18px}
+    .plate.duo img{max-width:49%}
+    .proj .body{padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .proj .tipo{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);font-weight:700}
+    .proj h3{font-size:24px;font-weight:600}
+    .proj p{color:var(--muted);font-size:15px}
+    .proj ul{list-style:none;display:grid;gap:6px;font-size:14px;color:var(--tx)}
+    .proj li{padding-left:18px;position:relative}
+    .proj li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--violeta),var(--cian))}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+    .chips span{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;background:var(--nube);color:var(--ink)}
+    .proj .link{margin-top:auto;padding-top:10px;font-weight:600;font-size:14px;color:var(--violeta);text-decoration:none;display:inline-flex;gap:6px}
+    .proj .link:hover{text-decoration:underline}
+    .proj .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 22px}
+    .proj .links .link{margin-top:0}
+    .proj .priv{margin-top:auto;padding-top:10px;font-size:13px;color:var(--muted)}
+    .proj.next{background:var(--noche);color:#fff;border:0;justify-content:center}
+    .proj.next .body{justify-content:center}
+    .proj.next h3{font-size:28px}
+    .proj.next p{color:rgba(255,255,255,.7)}
+    .proj.next .tipo{color:var(--cian)}
+
+    /* Cotizar */
+    .quote-card{background:#fff;border:1px solid var(--line);border-radius:32px;padding:50px;display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;box-shadow:0 30px 60px rgba(20,19,43,.06)}
+    .quote-card p{color:var(--muted)}
+    .quote-card .side-note{margin-top:28px;display:grid;gap:12px}
+    .quote-card .side-note div{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--tx)}
+    .quote-card .side-note b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--nube);color:var(--violeta);font-size:13px;flex:none}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field{display:flex;flex-direction:column;gap:7px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:13px;font-weight:600;color:var(--tx)}
+    .field input,.field select,.field textarea{font:15px var(--ft);color:var(--tx);background:var(--nube);border:1.5px solid transparent;border-radius:14px;padding:14px 16px;outline:none;transition:border-color .2s,background .2s;width:100%}
+    .field textarea{min-height:120px;resize:vertical}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--violeta);background:#fff}
+    .form-note{grid-column:1/-1;font-size:13px;color:var(--muted)}
+    .form-grid .btn{grid-column:1/-1;justify-content:center}
+
+    /* Contacto */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+    .contact-details{display:grid;gap:14px}
+    .cd{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;text-decoration:none;transition:border-color .2s}
+    a.cd:hover{border-color:var(--violeta)}
+    .cd .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--nube);flex:none}
+    .cd .ic img{width:26px}
+    .cd .ic svg{width:22px;height:22px;color:var(--violeta)}
+    .cd strong{display:block;font-family:var(--fd);font-size:17px}
+    .cd span{font-size:14px;color:var(--muted)}
+
+    /* Cierre */
+    .closing{background:var(--noche);color:#fff;overflow:hidden;padding:120px 0}
+    .closing::before{content:"";position:absolute;right:-160px;bottom:-200px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(91,61,245,.45),transparent 68%)}
+    .closing .shell{position:relative;z-index:1}
+    .closing .eyebrow{color:var(--cian)}
+    .closing h2{font-size:clamp(38px,6vw,76px);max-width:900px}
+    .closing h2 span{display:block;background:linear-gradient(90deg,var(--violeta2),var(--cian));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .closing-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-top:20px}
+    .closing p{color:rgba(255,255,255,.7);max-width:480px;font-size:17px}
+    footer{background:#0D0C1F;color:rgba(255,255,255,.55);font-size:13px;padding:28px 0}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    .footer-row img{width:130px}
+
+    /* WhatsApp flotante y barra móvil */
+    .wa-float{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 18px 10px 10px;border-radius:40px;box-shadow:0 12px 30px rgba(0,0,0,.2);transition:transform .2s}
+    .wa-float:hover{transform:translateY(-3px)}
+    .wa-float img{width:34px;height:34px}
+    .mobile-bar{display:none}
+
+    /* Tablet */
+    @media (max-width:1000px){
+      .nav-links,.nav-cta{display:none}
+      .menu-toggle{display:block}
+      .hero-inner,.trust-grid,.contact-grid,.quote-card{grid-template-columns:1fr}
+      .mock{max-width:520px}
+      .servicios{grid-template-columns:1fr 1fr}
+      .steps{grid-template-columns:1fr}
+      .proj,.proj.big{grid-column:span 3}
+    }
+    /* Celular */
+    @media (max-width:680px){
+      body{font-size:15px}
+      .shell{width:calc(100% - 32px)}
+      section{padding:76px 0}
+      .hero{padding:126px 0 90px}
+      .hero p,.lead{font-size:16px}
+      .scroll-note{display:none}
+      .mock-body{grid-template-columns:1fr}
+      .mock-side{flex-direction:row;flex-wrap:wrap;align-items:center}
+      .mock-side img{margin:0 6px 0 0}
+      .stats{grid-template-columns:1fr 1fr 1fr;gap:10px}
+      .stat strong{font-size:28px}
+      .stat small{font-size:12px}
+      .brand-panel{padding:28px}
+      .tres div{flex-direction:column;gap:2px}
+      .split{grid-template-columns:1fr}
+      .panel{padding:28px;min-height:0}
+      .servicios{grid-template-columns:1fr}
+      .port{grid-template-columns:1fr}
+      .proj,.proj.big{grid-column:auto}
+      .plate{height:160px}
+      .quote-card{padding:26px;border-radius:24px;gap:30px}
+      .form-grid{grid-template-columns:1fr}
+      .wa-float{display:none}
+      .mobile-bar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:var(--noche);border-radius:18px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+      .mobile-bar a{color:#fff;text-decoration:none;text-align:center;padding:14px 4px;font-size:13px;font-weight:600}
+      .mobile-bar a:last-child{background:#25D366}
+      footer{padding-bottom:90px}
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <div class="shell nav">
+      <a class="brand" href="#inicio" aria-label="Fusion 222, inicio"><img class="logo-dark" src="assets/fusion222-horizontal-negativo.png" alt="Fusion 222"><img class="logo-light" src="assets/fusion222-horizontal.png" alt="Fusion 222"></a>
+      <nav class="nav-links" aria-label="Principal"><a href="#servicios">Servicios</a><a href="#metodo">Método</a><a href="#portafolio">Portafolio</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
+      <a class="nav-cta btn btn-primary" href="#cotizar">Cotizar proyecto</a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <nav class="mobile-menu" aria-label="Menú"><a href="#servicios">Servicios</a><a href="#metodo">Método</a><a href="#portafolio">Portafolio</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a><a href="#cotizar">Cotizar proyecto</a></nav>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-grid"></div>
+      <div class="shell hero-inner">
+        <div>
+          <div class="eyebrow">Fusion 222 · Software a la medida</div>
+          <div class="hero-tags">CRM · SISTEMAS · TIENDAS EN LÍNEA · APPS</div>
+          <h1 class="display">Tu negocio no cabe en una plantilla.<span>Merece su propio sistema.</span></h1>
+          <p>Creamos CRM's, plataformas y aplicaciones que se adaptan a cómo trabajas: clientes, ventas, cobranza y reportes en un solo lugar.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#cotizar">Cotizar mi proyecto <span class="arrow">↗</span></a><a class="btn btn-ghost" href="#portafolio">Ver portafolio</a></div>
+        </div>
+        <div class="mock reveal" aria-hidden="true">
+          <div class="mock-bar"><i></i><i></i><i></i></div>
+          <div class="mock-body">
+            <div class="mock-side"><img src="assets/fusion222-simbolo.svg" alt=""><span class="on">Tablero</span><span>Clientes</span><span>Ventas</span><span>Cobranza</span><span>Reportes</span></div>
+            <div class="mock-main">
+              <div class="mock-kpis">
+                <div class="mock-kpi">Clientes<b>128</b><i style="background:var(--violeta)"></i></div>
+                <div class="mock-kpi">Ventas<b>42</b><i style="background:var(--cian)"></i></div>
+                <div class="mock-kpi">Cobrado<b>91%</b><i style="background:var(--lavanda)"></i></div>
+              </div>
+              <div class="mock-chart"><span style="height:38%;background:var(--violeta)"></span><span style="height:60%;background:var(--cian)"></span><span style="height:46%;background:var(--violeta)"></span><span style="height:78%;background:var(--cian)"></span><span style="height:56%;background:var(--lavanda)"></span><span style="height:92%;background:var(--violeta)"></span></div>
+              <div class="mock-row"><span>Aviso de pago enviado</span><em>✓ Automático</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-note">Desliza para descubrir</div>
+    </section>
+
+    <section class="trust" id="nosotros">
+      <div class="shell trust-grid">
+        <div class="reveal">
+          <div class="eyebrow">01 · Nosotros</div>
+          <h2>Unimos tu negocio<br>con <span>la tecnología.</span></h2>
+          <p class="lead">Fusion 222 es el equipo detrás de varias marcas y sistemas que hoy usan negocios reales. Convertimos tu forma de trabajar en una herramienta propia, en vez de obligarte a adaptarte a un programa genérico.</p>
+          <div class="stats"><div class="stat"><strong>5</strong><small>Marcas y sistemas creados</small></div><div class="stat"><strong>100%</strong><small>Hechos a la medida</small></div><div class="stat"><strong>1</strong><small>Equipo de la idea a la entrega</small></div></div>
+        </div>
+        <div class="brand-panel reveal">
+          <img src="assets/fusion222-horizontal-negativo.png" alt="Fusion 222">
+          <p class="q">«Fusion» es unir lo que tú sabes de tu negocio con lo que nosotros sabemos de tecnología. <b>«222»</b> son nuestros tres pasos.</p>
+          <div class="tres"><div><b>Escuchar</b><span>Entendemos cómo trabajas hoy.</span></div><div><b>Construir</b><span>Diseñamos y programamos tu sistema.</span></div><div><b>Acompañar</b><span>Seguimos contigo después de entregar.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strategy">
+      <div class="shell"><div class="split reveal">
+        <article class="panel dark"><div><div class="eyebrow">Sin sistema</div><h3>Tu información vive en todos lados.</h3></div><div class="items"><div class="item"><span class="dot"></span>Clientes y ventas en varios Excel</div><div class="item"><span class="dot"></span>Pedidos y pagos perdidos en WhatsApp</div><div class="item"><span class="dot"></span>Reportes armados a mano cada mes</div><div class="item"><span class="dot"></span>Nadie sabe cuál es el dato correcto</div></div></article>
+        <article class="panel light"><div><div class="eyebrow">Con Fusion 222</div><h3>Todo en un lugar, como tú trabajas.</h3></div><div class="items"><div class="item"><span class="dot"></span>Clientes, ventas y cobranza en una pantalla</div><div class="item"><span class="dot"></span>Avisos y recordatorios automáticos</div><div class="item"><span class="dot"></span>Reportes y Excel listos con un clic</div><div class="item"><span class="dot"></span>Acceso por roles: cada quien ve lo suyo</div></div></article>
+      </div></div>
+    </section>
+
+    <section id="servicios">
+      <div class="shell">
+        <div class="head reveal"><div><div class="eyebrow">02 · Servicios</div><h2>Lo que <span>construimos.</span></h2></div><p class="lead">Desde un CRM completo hasta la página web de tu marca. Todo lo que ves aquí ya lo hicimos para un cliente real.</p></div>
+        <div class="servicios">
+          <article class="serv reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg></div><h3>CRM a la medida</h3><p>Clientes, prospectos, seguimiento y cobranza organizados como trabaja tu equipo.</p><small>Hola Vida · DIMAK Inmobiliaria</small></article>
+          <article class="serv reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>Sistemas y plataformas</h3><p>Herramientas internas con roles, permisos, avance de proyectos y reportes.</p><small>Dimak Remodelaciones</small></article>
+          <article class="serv reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></div><h3>Tiendas en línea</h3><p>Catálogo, inventario, pedidos y pagos en línea, con panel para administrar todo.</p><small>SICI Suministros</small></article>
+          <article class="serv reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></svg></div><h3>Páginas web y landings</h3><p>Sitios rápidos que muestran tu negocio y se conectan con tu sistema.</p><small>DIMAK Inmobiliaria</small></article>
+          <article class="serv reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></div><h3>Identidad de marca</h3><p>Logotipo, paleta, tipografías y manual de identidad listos para usar.</p><small>HOMED · Hola Vida</small></article>
+          <article class="serv reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Automatizaciones</h3><p>Avisos de pago, respaldos diarios y reportes que se generan solos.</p><small>Hola Vida</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="method" id="metodo">
+      <div class="shell">
+        <div class="head reveal"><div><div class="eyebrow">03 · Método 222</div><h2>Tres pasos,<br><span>en ciclo.</span></h2></div><p class="lead">Trabajamos por etapas cortas: empiezas a usar tu sistema desde la primera entrega y lo mejoramos juntos.</p></div>
+        <div class="steps">
+          <article class="step reveal"><span class="step-num">01</span><h4>Escuchar</h4><p>Conocemos tu negocio, tus procesos y lo que hoy te quita tiempo.</p><ul><li>Reunión de diagnóstico</li><li>Mapa de procesos y datos</li><li>Propuesta y alcance claro</li></ul></article>
+          <article class="step reveal"><span class="step-num">02</span><h4>Construir</h4><p>Diseñamos las pantallas y programamos tu sistema, por módulos.</p><ul><li>Diseño con tu identidad</li><li>Entregas por etapas</li><li>Pruebas con tus datos</li></ul></article>
+          <article class="step reveal"><span class="step-num">03</span><h4>Acompañar</h4><p>Lo publicamos, capacitamos a tu equipo y seguimos cerca.</p><ul><li>Publicación y capacitación</li><li>Ajustes y mejoras</li><li>Soporte directo</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="portafolio">
+      <div class="shell">
+        <div class="head reveal"><div><div class="eyebrow">04 · Portafolio</div><h2>Marcas y sistemas<br>que <span>nacieron aquí.</span></h2></div><p class="lead">Proyectos reales que hoy usan nuestros clientes para vender, administrar y crecer.</p></div>
+        <div class="port">
+          <article class="proj big reveal">
+            <div class="plate"><img src="assets/portafolio/dimak-inmobiliaria.png" alt="DIMAK Inmobiliaria" loading="lazy"></div>
+            <div class="body"><span class="tipo">Página web + CRM</span><h3>DIMAK Inmobiliaria</h3><p>Sitio de venta y renta de propiedades con vitrina conectada en vivo a su CRM.</p>
+              <ul><li>Las propiedades disponibles se publican solas desde el CRM</li><li>Protege los datos del propietario y la dirección exacta</li><li>Formularios que llegan directo a WhatsApp</li></ul>
+              <div class="chips"><span>Web</span><span>CRM</span><span>Netlify</span></div>
+              <a class="link" href="https://dimakinmobiliaria.com" target="_blank" rel="noopener">Ver sitio ↗</a></div>
+          </article>
+          <article class="proj big reveal">
+            <div class="plate"><img src="assets/portafolio/sici.jpg" alt="SICI Suministros" loading="lazy"></div>
+            <div class="body"><span class="tipo">Tienda en línea</span><h3>SICI Suministros</h3><p>Tienda online con panel de administración para productos, clientes y ventas.</p>
+              <ul><li>Catálogo e inventario que se descuenta con cada pedido</li><li>Pagos en línea con Mercado Pago</li><li>Panel para dar seguimiento a cada pedido</li></ul>
+              <div class="chips"><span>E-commerce</span><span>Supabase</span><span>Mercado Pago</span></div>
+              <a class="link" href="https://sici-suministros.netlify.app" target="_blank" rel="noopener">Ver tienda ↗</a></div>
+          </article>
+          <article class="proj reveal">
+            <a class="plate demo" href="#demo" aria-label="Ver la demo en video de Dimak Remodelaciones"><img class="poster" src="assets/video/remodelaciones-poster.png" alt="" loading="lazy"><img class="badge" src="assets/portafolio/dimak-remodelaciones.png" alt=""><span class="play" aria-hidden="true"></span><span class="dur">Demo en video</span></a>
+            <div class="body"><span class="tipo">Plataforma de obras</span><h3>Dimak Remodelaciones</h3><p>Control de obras para arquitectos, oficios y clientes.</p>
+              <ul><li>Avance por obra con fotos</li><li>Roles: admin, arquitecto, oficio y cliente</li><li>El cliente ve su avance, no los costos</li></ul>
+              <div class="chips"><span>Plataforma</span><span>Postgres</span></div>
+              <div class="links"><a class="link" href="https://dimak-remodelaciones.netlify.app" target="_blank" rel="noopener">Ver sitio ↗</a><a class="link" href="#demo">▶ Ver cómo funciona</a></div></div>
+          </article>
+          <article class="proj reveal">
+            <div class="plate"><img src="assets/portafolio/homed.png" alt="HOMED Inmobiliaria" loading="lazy"></div>
+            <div class="body"><span class="tipo">Identidad de marca</span><h3>HOMED</h3><p>Logotipo, paleta, tipografías y manual de identidad para una inmobiliaria.</p>
+              <ul><li>Versiones del logo para cada fondo</li><li>Manual de uso en una sola página</li></ul>
+              <div class="chips"><span>Branding</span><span>Brandbook</span></div>
+              <span class="priv">Proyecto de identidad</span></div>
+          </article>
+          <article class="proj reveal">
+            <div class="plate duo"><img src="assets/portafolio/holavida-latido.png" alt="Hola Vida maternal" loading="lazy"><img src="assets/portafolio/holavida-kinder.png" alt="Hola Vida nido y kínder" loading="lazy"></div>
+            <div class="body"><span class="tipo">CRM + landing</span><h3>Hola Vida</h3><p>Sistema para maternal y kínder: alumnos, colegiaturas y comunicación con familias.</p>
+              <ul><li>Avisos de pago automáticos</li><li>Respaldo diario de la información</li><li>Identidad para sus dos áreas</li></ul>
+              <div class="chips"><span>CRM</span><span>Automatización</span></div>
+              <a class="link" href="https://hola-vida.netlify.app" target="_blank" rel="noopener">Ver sitio ↗</a></div>
+          </article>
+          <article class="proj wide reveal" id="demo">
+            <div class="vid"><video id="demoVideo" autoplay muted loop playsinline preload="metadata" poster="assets/video/remodelaciones-poster.png" aria-label="Demo de Dimak Remodelaciones: administrador, oficio y cliente"><source src="assets/video/remodelaciones-demo.webm" type="video/webm"></video><span class="live">● En acción</span></div>
+            <div class="body"><span class="tipo">Demo · Dimak Remodelaciones</span><h3>Así funciona por dentro</h3><p>Un recorrido real por la plataforma, con datos de prueba.</p>
+              <ol class="pasos-demo"><li><b>Administrador</b>ve todas sus obras, el levantamiento, la línea de tiempo y la utilidad.</li><li><b>Oficio</b>solo ve sus actividades y marca su avance desde el celular.</li><li><b>Cliente</b>consulta el avance de su obra y sus pagos, sin costos internos.</li></ol></div>
+          </article>
+          <article class="proj big next reveal">
+            <div class="body"><span class="tipo">Siguiente proyecto</span><h3>¿El tuyo?</h3><p>Cuéntanos cómo trabaja tu negocio y te decimos qué sistema le conviene, en qué etapas y en cuánto tiempo.</p><a class="btn btn-primary" href="#cotizar" style="align-self:flex-start;margin-top:10px">Platiquemos tu idea <span class="arrow">↗</span></a></div>
+          </article>
+          <article class="proj big reveal" style="justify-content:center">
+            <div class="body"><span class="tipo">Así trabajamos</span><h3>Tecnología probada</h3><p>Usamos herramientas modernas y confiables para que tu sistema sea rápido, seguro y fácil de mantener.</p><div class="chips"><span>Netlify</span><span>Supabase</span><span>Postgres</span><span>Mercado Pago</span><span>WhatsApp</span><span>Excel</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cotizar">
+      <div class="shell"><div class="quote-card reveal">
+        <div>
+          <div class="eyebrow">05 · Cotiza tu proyecto</div>
+          <h2>Platiquemos <span>tu idea.</span></h2>
+          <p>Responde unas preguntas y te escribimos por WhatsApp con una primera propuesta.</p>
+          <div class="side-note"><div><b>1</b>Nos cuentas qué necesitas</div><div><b>2</b>Te proponemos alcance y etapas</div><div><b>3</b>Empezamos a construir</div></div>
+        </div>
+        <form class="form-grid" id="cotizarForm">
+          <div class="field"><label for="tipo">¿Qué necesitas?</label><select id="tipo" name="tipo" required><option value="">Selecciona una opción</option><option>CRM a la medida</option><option>Sistema o plataforma</option><option>Tienda en línea</option><option>Página web o landing</option><option>Aplicación</option><option>Identidad de marca</option><option>Otro</option></select></div>
+          <div class="field"><label for="giro">Giro de tu negocio</label><input id="giro" name="giro" type="text" placeholder="Ej. inmobiliaria, escuela, tienda" required></div>
+          <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" required></div>
+          <div class="field"><label for="telefono">WhatsApp</label><input id="telefono" name="telefono" type="tel" placeholder="55 0000 0000" autocomplete="tel" required></div>
+          <div class="field full"><label for="hoy">¿Cómo lo manejas hoy?</label><select id="hoy" name="hoy"><option value="">Selecciona una opción</option><option>Excel</option><option>WhatsApp y libretas</option><option>Otro sistema que no me convence</option><option>Todavía no lo manejo</option></select></div>
+          <div class="field full"><label for="detalles">Cuéntanos tu idea</label><textarea id="detalles" name="detalles" placeholder="Qué quieres controlar, quién lo usaría, qué te gustaría automatizar…"></textarea></div>
+          <p class="form-note">Al enviar se abrirá WhatsApp con tus respuestas para continuar la conversación.</p>
+          <button class="btn btn-primary" type="submit">Enviar por WhatsApp <span class="arrow">↗</span></button>
+        </form>
+      </div></div>
+    </section>
+
+    <section id="contacto" style="padding-top:0">
+      <div class="shell contact-grid">
+        <div class="reveal">
+          <div class="eyebrow">06 · Contacto</div>
+          <h2>Hablemos de tu <span>negocio.</span></h2>
+          <p class="lead">Escríbenos directo. También podemos agendar una videollamada para conocer tu operación.</p>
+        </div>
+        <div class="contact-details reveal">
+          <a class="cd" href="https://wa.me/525565234119?text=Hola%20Fusion%20222%2C%20me%20interesa%20un%20sistema%20a%20la%20medida." target="_blank" rel="noopener"><div class="ic"><img src="assets/whatsapp-icon.png" alt=""></div><div><strong>WhatsApp</strong><span>+52 55 6523 4119</span></div></a>
+          <div class="cd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></div><div><strong>Videollamada</strong><span>Agéndala por WhatsApp</span></div></div>
+          <a class="cd" href="mailto:fusion222.ap@gmail.com?subject=Proyecto%20a%20la%20medida"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg></div><div><strong>Correo</strong><span>fusion222.ap@gmail.com</span></div></a>
+          <a class="cd" href="https://fusion222.com"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.8 6 3.8 9.5s-1.2 6.7-3.8 9.5c-2.6-2.8-3.8-6-3.8-9.5S9.4 5.3 12 2.5Z"/></svg></div><div><strong>Sitio web</strong><span>fusion222.com</span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing"><div class="shell reveal"><div class="eyebrow">Fusion 222</div><h2>Unimos tu negocio<span>con la tecnología.</span></h2><div class="closing-row"><p>Deja de adaptarte a programas genéricos. Ten un sistema que trabaje como tú.</p><div class="hero-actions"><a class="btn btn-primary" href="#cotizar">Cotizar mi proyecto</a><a class="btn btn-light" href="#portafolio">Ver portafolio</a></div></div></div></section>
+  </main>
+
+  <footer><div class="shell footer-row"><img src="assets/fusion222-horizontal-negativo.png" alt="Fusion 222"><span>© 2026 Fusion 222 · fusion222.com · fusion222.ap@gmail.com · +52 55 6523 4119</span></div></footer>
+
+  <a class="wa-float" href="https://wa.me/525565234119?text=Hola%20Fusion%20222%2C%20me%20interesa%20un%20sistema%20a%20la%20medida." target="_blank" rel="noopener" aria-label="Escribir a Fusion 222 por WhatsApp"><img src="assets/whatsapp-icon.png" alt="">WhatsApp</a>
+  <div class="mobile-bar"><a href="#portafolio">Portafolio</a><a href="#cotizar">Cotizar</a><a href="https://wa.me/525565234119?text=Hola%20Fusion%20222%2C%20me%20interesa%20un%20sistema%20a%20la%20medida." target="_blank" rel="noopener">WhatsApp</a></div>
+
+  <script>
+    // Demo: se reproduce sola (sin sonido, en bucle) solo mientras está a la vista.
+    const dv=document.getElementById('demoVideo');
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){dv.removeAttribute('autoplay');dv.controls=true}
+    else new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)dv.play().catch(()=>{});else dv.pause()}),{threshold:.25}).observe(dv);
+    const header=document.getElementById('header');
+    const onScroll=()=>header.classList.toggle('scrolled',scrollY>40);
+    addEventListener('scroll',onScroll,{passive:true}); onScroll();
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    const toggle=document.querySelector('.menu-toggle');
+    toggle.addEventListener('click',()=>{const o=document.body.classList.toggle('menu-open');toggle.setAttribute('aria-expanded',o)});
+    document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');toggle.setAttribute('aria-expanded',false)}));
+    document.getElementById('cotizarForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const f=e.target, v=n=>(f.elements[n].value||'').trim();
+      const lines=['Hola Fusion 222, quiero cotizar un proyecto.','','NECESITO: '+v('tipo'),'GIRO: '+v('giro'),'NOMBRE: '+v('nombre'),'WHATSAPP: '+v('telefono'),v('hoy')?'HOY LO MANEJO CON: '+v('hoy'):'',v('detalles')?'IDEA: '+v('detalles'):''].filter(x=>x!==null&&x!==undefined).filter((x,i)=>x||i===1);
+      window.open('https://wa.me/525565234119?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+    });
+  </script>
+</body>
+</html>
