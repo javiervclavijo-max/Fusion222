@@ -51,12 +51,13 @@
     /* Header */
     #header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
     #header.scrolled{background:rgba(245,244,255,.92);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
-    .nav{display:flex;align-items:center;gap:28px;height:92px}
+    .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px;height:92px}
     .brand{display:block;flex:none;width:260px}
     .brand img{width:100%;height:auto}
     .brand .logo-light{display:none}
     #header.scrolled .brand .logo-dark{display:none} #header.scrolled .brand .logo-light{display:block}
-    .nav-links{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500}
+    .nav-links{display:flex;align-items:center;gap:34px;font-size:15px;font-weight:500}
+    .nav-cta{justify-self:end}
     .nav-links a{text-decoration:none;color:rgba(255,255,255,.82);transition:color .2s}
     .nav-links a:hover{color:#fff}
     #header.scrolled .nav-links a{color:var(--tx)} #header.scrolled .nav-links a:hover{color:var(--violeta)}
@@ -252,6 +253,7 @@
 
     /* Tablet */
     @media (max-width:1000px){
+      .nav{display:flex}
       .nav-links,.nav-cta{display:none}
       .menu-toggle{display:block}
       .hero-inner,.trust-grid,.contact-grid,.quote-card{grid-template-columns:1fr}
