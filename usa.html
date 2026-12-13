@@ -246,9 +246,9 @@
     .footer-row img{width:130px}
 
     /* WhatsApp flotante y barra móvil */
-    .wa-float{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 18px 10px 10px;border-radius:40px;box-shadow:0 12px 30px rgba(0,0,0,.2);transition:transform .2s}
+    .wa-float{position:fixed;right:22px;bottom:22px;z-index:40;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .2s}
     .wa-float:hover{transform:translateY(-3px)}
-    .wa-float img{width:34px;height:34px}
+    .wa-float img{width:100%;height:100%}
     .mobile-bar{display:none}
 
     /* Tablet */
@@ -289,10 +289,9 @@
       .plate{height:160px}
       .quote-card{padding:26px;border-radius:24px;gap:30px}
       .form-grid{grid-template-columns:1fr}
-      .wa-float{display:none}
-      .mobile-bar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:var(--noche);border-radius:18px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+      .wa-float{right:14px;bottom:12px;width:54px;height:54px}
+      .mobile-bar{display:grid;grid-template-columns:repeat(2,1fr);position:fixed;left:12px;right:80px;bottom:12px;height:54px;align-items:center;z-index:40;background:var(--noche);border-radius:18px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.3)}
       .mobile-bar a{color:#fff;text-decoration:none;text-align:center;padding:14px 4px;font-size:13px;font-weight:600}
-      .mobile-bar a:last-child{background:#25D366}
       footer{padding-bottom:90px}
     }
   </style>
@@ -442,8 +441,8 @@
 
   <footer><div class="shell footer-row"><img src="/assets/fusion222-horizontal-negativo.png" alt="Fusion 222"><span>© 2026 Fusion 222 · fusion222.com · fusion222.ap@gmail.com · +52 55 6523 4119</span></div></footer>
 
-  <a class="wa-float" href="https://wa.me/525565234119?text=Hola%20Fusion%20222%2C%20tengo%20un%20negocio%20en%20Estados%20Unidos%20y%20quiero%20cotizar." target="_blank" rel="noopener" aria-label="Escribir a Fusion 222 por WhatsApp"><img src="/assets/whatsapp-icon.png" alt="">WhatsApp</a>
-  <div class="mobile-bar"><a href="#precios">Precios</a><a href="/#portafolio">Portafolio</a><a href="https://wa.me/525565234119?text=Hola%20Fusion%20222%2C%20tengo%20un%20negocio%20en%20Estados%20Unidos%20y%20quiero%20cotizar." target="_blank" rel="noopener">WhatsApp</a></div>
+  <a class="wa-float" href="https://wa.me/525565234119?text=Hola%20Fusion%20222%2C%20tengo%20un%20negocio%20en%20Estados%20Unidos%20y%20quiero%20cotizar." target="_blank" rel="noopener" aria-label="Escribir a Fusion 222 por WhatsApp"><img src="/assets/whatsapp-icon.png" alt=""></a>
+  <div class="mobile-bar"><a href="#precios">Precios</a><a href="/#portafolio">Portafolio</a></div>
 
   <script>
     const header=document.getElementById('header');
