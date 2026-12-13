@@ -11,13 +11,13 @@
   const R = [
     {
       id: 'servicios', chip: '¿Qué hacen?',
-      claves: ['que hacen', 'servicio', 'ofrecen', 'hacen', 'crm', 'sistema', 'app', 'aplicacion'],
-      txt: 'Creamos tecnología a la medida de tu negocio:<br>• <b>CRM y sistemas</b> para clientes, ventas, cobranza e inventario<br>• <b>Chatbots</b> de WhatsApp, Facebook e Instagram<br>• <b>Páginas web y landings</b><br>• <b>Tiendas en línea</b> con pagos<br>• <b>Automatizaciones</b>: recordatorios de pago, reportes y respaldos<br>• <b>Identidad de marca</b>: logo, colores y manual'
+      claves: ['que hacen', 'servicio', 'ofrecen', 'hacen', 'crm', 'sistema', 'app', 'aplicacion', 'marketing', 'anuncio', 'publicidad', 'campana', 'google', 'maps'],
+      txt: 'Somos tu equipo digital completo:<br>• <b>CRM y sistemas a la medida</b> para clientes, ventas, cobranza e inventario<br>• <b>Chatbots con IA</b> de WhatsApp, Facebook e Instagram<br>• <b>Marketing digital</b>: campañas en Instagram, Facebook y Google<br>• <b>Perfil de Google</b> para aparecer en Google Maps<br>• <b>Páginas web y landings</b><br>• <b>Tiendas en línea</b> con pagos<br>• <b>Automatizaciones</b>: recordatorios de pago, reportes y respaldos<br>• <b>Identidad de marca</b>: logo, colores y manual'
     },
     usa ? {
       id: 'precios', chip: 'Precios',
       claves: ['precio', 'cuesta', 'costo', 'cuanto', 'cobran', 'tarifa', 'dolar', 'usd'],
-      txt: 'Precios de arranque en dólares:<br>• Chatbot: <b>$290 USD</b> + $49/mes<br>• Perfil de Google: <b>$190 USD</b><br>• Página web: <b>desde $390 USD</b><br>• Tienda en línea: <b>desde $890 USD</b><br>• CRM o sistema: <b>desde $1,490 USD</b><br>• Automatizaciones: <b>desde $190 USD</b><br><br>Te damos el precio exacto después de un cuestionario corto.'
+      txt: 'Precios de arranque en dólares:<br>• Negocio digital completo: <b>desde $990 USD</b> + $349/mes<br>• Marketing digital: <b>desde $290 USD/mes</b> + anuncios<br>• Chatbot con IA: <b>$290 USD</b> + $49/mes<br>• Perfil de Google: <b>$190 USD</b><br>• Página web: <b>desde $390 USD</b><br>• Tienda en línea: <b>desde $890 USD</b><br>• CRM o sistema: <b>desde $1,490 USD</b><br>• Automatizaciones: <b>desde $190 USD</b><br><br>Te damos el precio exacto después de un cuestionario corto.'
     } : {
       id: 'precios', chip: 'Precios',
       claves: ['precio', 'cuesta', 'costo', 'cuanto', 'cobran', 'tarifa'],
