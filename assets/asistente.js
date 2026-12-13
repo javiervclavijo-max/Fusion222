@@ -35,8 +35,8 @@
     },
     usa ? {
       id: 'pagos', chip: 'Formas de pago',
-      claves: ['pago', 'pagar', 'paypal', 'stripe', 'tarjeta', 'transferencia', 'anticipo'],
-      txt: 'Aceptamos tarjeta, PayPal, Stripe y transferencia en dólares. Normalmente es <b>50% para iniciar y 50% al entregar</b>.'
+      claves: ['pago', 'pagar', 'paypal', 'stripe', 'wise', 'tarjeta', 'transferencia', 'anticipo'],
+      txt: 'Aceptamos tarjeta (Stripe), PayPal, Wise y transferencia en dólares. Normalmente es <b>50% para iniciar y 50% al entregar</b>.'
     } : {
       id: 'pagos', chip: 'Formas de pago',
       claves: ['pago', 'pagar', 'tarjeta', 'transferencia', 'anticipo', 'factura'],

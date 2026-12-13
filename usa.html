@@ -51,19 +51,20 @@
     /* Header */
     #header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
     #header.scrolled{background:rgba(245,244,255,.92);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
-    .nav{display:flex;align-items:center;gap:28px;height:78px}
-    .brand{display:block;flex:none;width:168px}
+    .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px;height:92px}
+    .brand{display:block;flex:none;width:260px}
     .brand img{width:100%;height:auto}
     .brand .logo-light{display:none}
     #header.scrolled .brand .logo-dark{display:none} #header.scrolled .brand .logo-light{display:block}
-    .nav-links{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500}
+    .nav-links{display:flex;align-items:center;gap:34px;font-size:15px;font-weight:500}
+    .nav-cta{justify-self:end}
     .nav-links a{text-decoration:none;color:rgba(255,255,255,.82);transition:color .2s}
     .nav-links a:hover{color:#fff}
     #header.scrolled .nav-links a{color:var(--tx)} #header.scrolled .nav-links a:hover{color:var(--violeta)}
     .nav-cta{padding:11px 18px;font-size:14px}
     .menu-toggle{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer}
     #header.scrolled .menu-toggle{color:var(--noche);border-color:var(--line);background:#fff}
-    .mobile-menu{position:fixed;inset:78px 0 auto;z-index:49;background:var(--noche);display:none;flex-direction:column;padding:12px 24px 24px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+    .mobile-menu{position:fixed;inset:92px 0 auto;z-index:49;background:var(--noche);display:none;flex-direction:column;padding:12px 24px 24px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
     .mobile-menu a{color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);font-weight:500}
     .mobile-menu a:last-child{border:0;color:var(--cian)}
     body.menu-open .mobile-menu{display:flex}
@@ -252,6 +253,7 @@
 
     /* Tablet */
     @media (max-width:1000px){
+      .nav{display:flex}
       .nav-links,.nav-cta{display:none}
       .menu-toggle{display:block}
       .hero-inner,.trust-grid,.contact-grid,.quote-card{grid-template-columns:1fr}
@@ -262,6 +264,9 @@
     }
     /* Celular */
     @media (max-width:680px){
+      .brand{width:200px}
+      .nav{height:80px}
+      .mobile-menu{inset:80px 0 auto}
       body{font-size:15px}
       .shell{width:calc(100% - 32px)}
       section{padding:76px 0}
@@ -310,6 +315,13 @@
     .usa-steps{counter-reset:st}
     .usa-steps .usa-card{padding-top:24px}
     .usa-steps .usa-card::before{counter-increment:st;content:"0" counter(st);font-family:var(--fd);font-weight:700;font-size:22px;color:var(--violeta)}
+    .usa-pay{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px}
+    .usa-pay span{background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500}
+    .usa-pay .usa-pay-t{background:none;border:0;padding:0 4px 0 0;color:var(--muted)}
+    .usa-testi blockquote{font-size:17px;line-height:1.5;color:var(--tx)}
+    .usa-testi figcaption{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:14px;font-size:14px;color:var(--muted)}
+    .usa-testi figcaption img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--nube)}
+    .usa-testi figcaption b{display:block;color:var(--tx)}
     .usa-faq{background:#fff}
     .usa-faq details{background:var(--nube);border-radius:18px;padding:20px 24px;margin-top:12px}
     .usa-faq summary{font-weight:600;cursor:pointer;font-size:16.5px}
@@ -337,7 +349,7 @@
         <h1 class="display">Tu negocio en EE.UU. merece su propio sistema.<span>En español.</span></h1>
         <p>Creamos chatbots, páginas web, tiendas en línea y sistemas a la medida para restaurantes, inmobiliarias, talleres y negocios familiares que atienden a la comunidad hispana. Te hablamos en tu idioma y te cobramos en dólares, sin contratos forzosos.</p>
         <div class="hero-actions"><a class="btn btn-primary" href="https://wa.me/525565234119?text=Hola%20Fusion%20222%2C%20tengo%20un%20negocio%20en%20Estados%20Unidos%20y%20quiero%20cotizar." target="_blank" rel="noopener">Cotizar por WhatsApp <span class="arrow">↗</span></a><a class="btn btn-ghost" href="#precios">Ver precios en USD</a></div>
-        <div class="usa-badges"><span>💬 100% en español</span><span>🕘 Horario de Texas y California</span><span>💵 Pagos en dólares</span><span>🤖 Hecho con IA, revisado por ingenieros</span></div>
+        <div class="usa-badges"><span>💬 100% en español</span><span>🕘 De 9 a 6, hora de Texas o California</span><span>💵 Pagos en dólares</span><span>🤖 Hecho con IA, revisado por ingenieros</span></div>
       </div>
     </section>
 
@@ -354,7 +366,9 @@
           <div class="usa-card"><h3>CRM o sistema a la medida</h3><p>Clientes, ventas, cobranza e inventario en un solo lugar, con usuarios y permisos. Adiós a Excel y libretas.</p><div class="usa-price">desde $1,490 <small>USD</small></div></div>
           <div class="usa-card"><h3>Automatizaciones</h3><p>Recordatorios de pago, reportes diarios, respaldos y seguimiento automático de clientes.</p><div class="usa-price">desde $190 <small>USD</small></div></div>
         </div>
-        <p class="usa-note">Aceptamos pagos con tarjeta, PayPal, Stripe y transferencia en dólares. 50% para iniciar y 50% al entregar.</p>
+        <!-- PRECIOS SUGERIDOS: confirmar antes de publicar. También están en assets/asistente.js (modo usa). -->
+        <div class="usa-pay"><span class="usa-pay-t">Pagas en dólares con</span><span>💳 Tarjeta (Stripe)</span><span>🅿️ PayPal</span><span>🌐 Wise</span><span>🏦 Transferencia en USD</span></div>
+        <p class="usa-note">50% para iniciar y 50% al entregar. Te enviamos un recibo por cada pago.</p>
       </div>
     </section>
 
@@ -368,6 +382,20 @@
           <div class="usa-card"><div class="usa-ico">💵</div><div><h3>Precio justo</h3><p>Calidad de agencia sin precios de agencia de Estados Unidos.</p></div></div>
           <div class="usa-card"><div class="usa-ico">⚡</div><div><h3>Entregas rápidas</h3><p>Usamos IA para construir en días lo que antes tomaba meses.</p></div></div>
           <div class="usa-card"><div class="usa-ico">🤝</div><div><h3>No te dejamos solo</h3><p>Te acompañamos después de la entrega con soporte y mejoras.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS: oculto (atributo hidden) hasta tener nombre, foto y texto reales de Dimak, SICI y Hola Vida.
+         Para activarlo: quitar "hidden", poner la foto en /assets/testimonios/ y reemplazar los textos. -->
+    <section class="usa-testi" id="testimonios" hidden>
+      <div class="shell reveal">
+        <div class="eyebrow">Lo que dicen nuestros clientes</div>
+        <h2>Negocios reales, <span>resultados reales.</span></h2>
+        <div class="usa-grid">
+          <figure class="usa-card"><blockquote>“Texto del testimonio de Dimak Remodelaciones.”</blockquote><figcaption><img src="/assets/testimonios/dimak.jpg" alt=""><span><b>Nombre Apellido</b>Dimak Remodelaciones</span></figcaption></figure>
+          <figure class="usa-card"><blockquote>“Texto del testimonio de SICI Suministros.”</blockquote><figcaption><img src="/assets/testimonios/sici.jpg" alt=""><span><b>Nombre Apellido</b>SICI Suministros</span></figcaption></figure>
+          <figure class="usa-card"><blockquote>“Texto del testimonio de Hola Vida.”</blockquote><figcaption><img src="/assets/testimonios/holavida.jpg" alt=""><span><b>Nombre Apellido</b>Hola Vida</span></figcaption></figure>
         </div>
       </div>
     </section>
@@ -391,7 +419,8 @@
         <div class="eyebrow">04 · Preguntas frecuentes</div>
         <h2>Dudas <span>comunes.</span></h2>
         <details><summary>¿Trabajan con negocios en cualquier estado de EE.UU.?</summary><p>Sí. Todo es remoto, así que atendemos a negocios en Texas, California, Illinois, Florida, Arizona y cualquier otro estado.</p></details>
-        <details><summary>¿Cómo les pago desde Estados Unidos?</summary><p>Con tarjeta, PayPal, Stripe o transferencia en dólares. Te enviamos un recibo por cada pago.</p></details>
+        <details><summary>¿Cómo les pago desde Estados Unidos?</summary><p>En dólares, con tarjeta (Stripe), PayPal, Wise o transferencia en USD. Te enviamos un recibo por cada pago.</p></details>
+        <details><summary>¿En qué horario me atienden?</summary><p>De lunes a viernes, de 9 a 6, hora de Texas o California. Fuera de ese horario déjanos tu mensaje por WhatsApp y te contestamos a primera hora.</p></details>
         <details><summary>Mis clientes hablan inglés y español, ¿el chatbot puede contestar en ambos?</summary><p>Sí. El chatbot detecta el idioma del cliente y responde en inglés o en español.</p></details>
         <details><summary>¿Cuánto tardan en entregar?</summary><p>Un chatbot o una landing toman de 5 a 10 días. Un sistema a la medida toma de 3 a 6 semanas, según el alcance.</p></details>
         <details><summary>¿Qué pasa si necesito cambios después?</summary><p>Los cambios pequeños del primer mes van incluidos. Después puedes contratar soporte mensual o pagar por cambio.</p></details>
@@ -417,5 +446,6 @@
     document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');toggle.setAttribute('aria-expanded',false)}));
   </script>
   <script src="/assets/asistente.js" data-modo="usa" defer></script>
+  <script src="/assets/pixel.js" defer></script>
 </body>
 </html>
