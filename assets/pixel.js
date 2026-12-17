@@ -1,7 +1,8 @@
 /* Pixel de Meta (Facebook / Instagram) para Fusion 222.
    PENDIENTE: pega aquí el ID de tu pixel (Administrador de eventos de Meta > Orígenes de datos).
    Mientras esté vacío, este archivo no carga nada.
-   Mide: PageView en cada visita y Lead cada vez que alguien abre WhatsApp para cotizar. */
+   Mide: PageView en cada visita y Lead cada vez que alguien abre WhatsApp para cotizar
+   (el envío de /formulario también manda un Lead desde la propia página). */
 (function () {
   var PIXEL_ID = '';
   if (!PIXEL_ID) return;
@@ -14,6 +15,6 @@
   fbq('track', 'PageView');
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
-    if (a) fbq('track', 'Lead', { content_name: location.pathname === '/usa' ? 'whatsapp_usa' : 'whatsapp_mx' });
+    if (a) fbq('track', 'Lead', { content_name: location.pathname === '/usa' ? 'whatsapp_usa' : location.pathname === '/formulario' ? 'whatsapp_formulario' : 'whatsapp_mx' });
   }, true);
 })();

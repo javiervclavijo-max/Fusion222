@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Pide tu propuesta gratis — Fusion 222</title>
+  <meta name="description" content="Cuéntanos de tu negocio y en 24 horas te mandamos una propuesta gratis: sistemas a tu medida, páginas web, chatbots con IA, marketing digital y perfil de Google. En español y en dólares." />
+  <meta name="theme-color" content="#14132B" />
+  <meta property="og:title" content="Pide tu propuesta gratis — Fusion 222" />
+  <meta property="og:description" content="Llena el formulario en 1 minuto y en 24 horas te mandamos 3 mejoras para tu negocio. En español." />
+  <meta property="og:image" content="https://fusion222.com/assets/fusion222-icono-app.png" />
+  <meta property="og:url" content="https://fusion222.com/formulario" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://fusion222.com/formulario" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --noche:#14132B; --noche2:#1D1B3D; --violeta:#5B3DF5; --violeta2:#7C63FF; --cian:#22D3EE; --lavanda:#A78BFA;
+      --nube:#F5F4FF; --tx:#16161D; --muted:#5E6170; --line:rgba(20,19,43,.14); --err:#E5484D;
+      --ease:cubic-bezier(.2,.8,.2,1);
+      --fd:"Sora",system-ui,sans-serif; --ft:"Inter",system-ui,sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--noche)}
+    body{font-family:var(--ft);color:#fff;background:var(--noche);line-height:1.55;font-size:16px;min-height:100vh;-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
+    body::before{content:"";position:fixed;left:-220px;top:-220px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(91,61,245,.45),transparent 65%);pointer-events:none}
+    body::after{content:"";position:fixed;right:-240px;bottom:-240px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.22),transparent 66%);pointer-events:none}
+    a{color:inherit}
+    .wrap{position:relative;z-index:1;width:min(1120px,100% - 40px);margin:0 auto;padding:28px 0 60px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:44px}
+    .top img{width:200px;height:auto;display:block}
+    .top a.back{font-size:14px;color:rgba(255,255,255,.7);text-decoration:none}
+    .top a.back:hover{color:#fff}
+    .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
+    .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--cian);margin-bottom:16px}
+    h1{font-family:var(--fd);font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-.03em;font-weight:700;margin-bottom:20px}
+    h1 em{font-style:normal;background:linear-gradient(90deg,var(--lavanda),var(--cian));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .intro p{font-size:18px;color:rgba(255,255,255,.75);max-width:480px;margin-bottom:26px}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+    .chip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 14px;font-size:14px;font-weight:500}
+    .steps{list-style:none;display:grid;gap:12px;max-width:460px}
+    .steps li{display:flex;gap:14px;align-items:baseline;font-size:15px;color:rgba(255,255,255,.75)}
+    .steps b{font-family:var(--fd);font-size:15px;color:var(--cian);min-width:26px}
+
+    .card{background:#fff;color:var(--tx);border-radius:26px;padding:34px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+    .card h2{font-family:var(--fd);font-size:24px;letter-spacing:-.02em;margin-bottom:4px}
+    .card .sub{font-size:14px;color:var(--muted);margin-bottom:22px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{margin-bottom:16px}
+    label,.legend{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+    label small,.legend small{font-weight:400;color:var(--muted)}
+    input[type=text],input[type=tel],input[type=email],textarea,select{width:100%;font:16px var(--ft);color:var(--tx);background:var(--nube);border:1.5px solid transparent;border-radius:12px;padding:13px 14px;outline:none;transition:border-color .2s,background .2s;-webkit-appearance:none;appearance:none}
+    select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+    textarea{min-height:96px;resize:vertical}
+    input:focus,textarea:focus,select:focus{border-color:var(--violeta);background:#fff}
+    .invalid input,.invalid select{border-color:var(--err)}
+    .msg-err{display:none;font-size:13px;color:var(--err);margin-top:5px}
+    .invalid .msg-err{display:block}
+    .servicios{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .op{position:relative}
+    .op input{position:absolute;opacity:0;pointer-events:none}
+    .op span{display:flex;align-items:center;gap:8px;min-height:46px;background:var(--nube);border:1.5px solid transparent;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:500;cursor:pointer;transition:border-color .2s,background .2s;user-select:none}
+    .op span::before{content:"";flex:none;width:18px;height:18px;border-radius:6px;border:1.5px solid rgba(20,19,43,.3);background:#fff;transition:all .2s}
+    .op input:checked+span{border-color:var(--violeta);background:#EEEAFF}
+    .op input:checked+span::before{background:var(--violeta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--violeta)}
+    .op input:focus-visible+span{outline:2px solid var(--violeta);outline-offset:2px}
+    .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    .btn{display:flex;width:100%;justify-content:center;align-items:center;gap:10px;border:0;border-radius:14px;padding:16px 22px;font:700 16px var(--ft);text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s,background .2s,opacity .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--violeta);color:#fff;box-shadow:0 10px 30px rgba(91,61,245,.35)}
+    .btn-primary:hover{background:#4E31E6}
+    .btn-primary[disabled]{opacity:.6;cursor:wait;transform:none}
+    .btn-wa{background:#25D366;color:#0B2E17;box-shadow:0 10px 30px rgba(37,211,102,.3)}
+    .legal{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+    .form-error{display:none;background:#FFECEC;color:#B42318;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+    .form-error.show{display:block}
+    .gracias{display:none;text-align:center;padding:20px 4px}
+    .gracias .ok{width:64px;height:64px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violeta),var(--cian));color:#fff;font-size:30px}
+    .gracias h2{font-size:28px;margin-bottom:10px}
+    .gracias p{color:var(--muted);margin-bottom:22px}
+    .card.enviado form{display:none}
+    .card.enviado .gracias{display:block}
+    footer{position:relative;z-index:1;text-align:center;font-size:13px;color:rgba(255,255,255,.5);padding:0 20px 40px}
+
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr;gap:30px}
+      .top{margin-bottom:28px}
+      .intro p{font-size:16px;margin-bottom:18px}
+      .chips{margin-bottom:0}
+      .steps{display:none}
+    }
+    @media (max-width:520px){
+      .wrap{width:calc(100% - 28px);padding-top:18px}
+      .top img{width:160px}
+      .card{padding:24px 18px;border-radius:22px}
+      .row{grid-template-columns:1fr;gap:0}
+      .servicios{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a href="/usa" aria-label="Fusion 222, ir al inicio"><img src="/assets/fusion222-horizontal-negativo.png" alt="Fusion 222"></a>
+      <a class="back" href="/usa">Ver servicios y precios ↗</a>
+    </div>
+
+    <div class="grid">
+      <div class="intro">
+        <div class="eyebrow">Propuesta gratis · Sin compromiso</div>
+        <h1>Cuéntanos de tu negocio y en <em>24 horas</em> te mandamos tu propuesta.</h1>
+        <p>Llénalo en 1 minuto. Te decimos cómo un sistema, una página web, un chatbot con IA, marketing digital o tu perfil de Google pueden traerte más clientes.</p>
+        <div class="chips"><span class="chip">💬 100% en español</span><span class="chip">💵 Precios en dólares</span><span class="chip">🇺🇸 Negocios hispanos en EE.UU.</span></div>
+        <ol class="steps">
+          <li><b>01</b>Llenas este formulario.</li>
+          <li><b>02</b>Revisamos tu negocio y lo que ya tienes en internet.</li>
+          <li><b>03</b>Te escribimos por WhatsApp con 3 mejoras y un precio claro.</li>
+        </ol>
+      </div>
+
+      <div class="card" id="card">
+        <form name="contacto" method="POST" action="/formulario?enviado=1" data-netlify="true" netlify-honeypot="empresa_web" novalidate>
+          <input type="hidden" name="form-name" value="contacto">
+          <input type="hidden" name="servicios" value="">
+          <input type="hidden" name="origen" value="">
+          <input type="hidden" name="campana" value="">
+          <p class="hp"><label>No llenar <input name="empresa_web" tabindex="-1" autocomplete="off"></label></p>
+
+          <h2>Pide tu propuesta</h2>
+          <p class="sub">Solo te pediremos lo necesario para contactarte.</p>
+          <div class="form-error" id="form-error" role="alert">No se pudo enviar. Revisa tu conexión e inténtalo de nuevo, o escríbenos directo por WhatsApp.</div>
+
+          <div class="row">
+            <div class="field" data-req>
+              <label for="nombre">Tu nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej. María López" required>
+              <div class="msg-err">Escribe tu nombre.</div>
+            </div>
+            <div class="field" data-req>
+              <label for="negocio">Nombre del negocio</label>
+              <input id="negocio" name="negocio" type="text" autocomplete="organization" placeholder="Ej. Taquería El Sol" required>
+              <div class="msg-err">Escribe el nombre de tu negocio.</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field" data-req>
+              <label for="giro">¿A qué se dedica?</label>
+              <select id="giro" name="giro" required>
+                <option value="">Elige una opción</option>
+                <option>Restaurante o comida</option>
+                <option>Construcción o remodelación</option>
+                <option>Limpieza</option>
+                <option>Belleza, salón o barbería</option>
+                <option>Taller mecánico o autos</option>
+                <option>Bienes raíces</option>
+                <option>Seguros, taxes o contabilidad</option>
+                <option>Salud o dental</option>
+                <option>Tienda o comercio</option>
+                <option>Transporte o envíos</option>
+                <option>Otro</option>
+              </select>
+              <div class="msg-err">Elige a qué se dedica tu negocio.</div>
+            </div>
+            <div class="field">
+              <label for="ciudad">Ciudad y estado <small>(opcional)</small></label>
+              <input id="ciudad" name="ciudad" type="text" autocomplete="address-level2" placeholder="Ej. Houston, TX">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field" data-req>
+              <label for="whatsapp">WhatsApp o teléfono</label>
+              <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. +1 713 555 0123" required>
+              <div class="msg-err">Escribe un número válido para contactarte.</div>
+            </div>
+            <div class="field">
+              <label for="email">Email <small>(opcional)</small></label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com">
+              <div class="msg-err">Revisa el email.</div>
+            </div>
+          </div>
+
+          <div class="field" id="campo-servicios">
+            <div class="legend">¿Qué te interesa? <small>(elige uno o varios)</small></div>
+            <div class="servicios">
+              <label class="op"><input type="checkbox" value="Sistema a tu medida"><span>Sistema a tu medida</span></label>
+              <label class="op"><input type="checkbox" value="Página web o tienda en línea"><span>Página web o tienda</span></label>
+              <label class="op"><input type="checkbox" value="Chatbot con IA"><span>Chatbot con IA</span></label>
+              <label class="op"><input type="checkbox" value="Marketing digital"><span>Marketing digital</span></label>
+              <label class="op"><input type="checkbox" value="Perfil de Google"><span>Perfil de Google</span></label>
+              <label class="op"><input type="checkbox" value="No sé, quiero asesoría"><span>No sé, asesórenme</span></label>
+            </div>
+            <div class="msg-err">Elige al menos una opción.</div>
+          </div>
+
+          <div class="field">
+            <label for="mensaje">¿Algo más que debamos saber? <small>(opcional)</small></label>
+            <textarea id="mensaje" name="mensaje" placeholder="Ej. Quiero que mis clientes puedan pedir por WhatsApp y que me encuentren en Google."></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit" id="enviar">Quiero mi propuesta gratis →</button>
+          <p class="legal">Usamos tus datos solo para responderte. No compartimos tu información.</p>
+        </form>
+
+        <div class="gracias" role="status" aria-live="polite">
+          <div class="ok">✓</div>
+          <h2>¡Listo! Ya recibimos tus datos.</h2>
+          <p>En menos de 24 horas te escribimos por WhatsApp con tu propuesta. Si tienes prisa, mándanos un mensaje ahora.</p>
+          <a class="btn btn-wa" id="wa-gracias" href="https://wa.me/525565234119?text=Hola%20Fusion%20222%2C%20acabo%20de%20llenar%20el%20formulario%20y%20quiero%20mi%20propuesta." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 Fusion 222 · fusion222.com · fusion222.ap@gmail.com</footer>
+
+  <script>
+  (function(){
+    var form=document.querySelector('form[name=contacto]');
+    var card=document.getElementById('card');
+    var btn=document.getElementById('enviar');
+    var errBox=document.getElementById('form-error');
+    var qs=new URLSearchParams(location.search);
+
+    // Ya enviado (respaldo sin JavaScript)
+    if(qs.get('enviado')==='1'){card.classList.add('enviado')}
+
+    // De dónde viene: instagram, facebook, etc. (se guarda por si navega antes de enviar)
+    var src=qs.get('utm_source'), med=qs.get('utm_medium'), camp=qs.get('utm_campaign');
+    try{
+      if(src){sessionStorage.setItem('f222_utm',JSON.stringify({s:src,m:med,c:camp}))}
+      else{var g=JSON.parse(sessionStorage.getItem('f222_utm')||'null'); if(g){src=g.s;med=g.m;camp=g.c}}
+    }catch(e){}
+    form.origen.value=src?(src+(med?' / '+med:'')):(document.referrer?('referido: '+document.referrer):'directo');
+    form.campana.value=camp||'';
+
+    var checks=[].slice.call(form.querySelectorAll('.servicios input'));
+    function servicios(){return checks.filter(function(c){return c.checked}).map(function(c){return c.value})}
+    checks.forEach(function(c){c.addEventListener('change',function(){if(servicios().length)document.getElementById('campo-servicios').classList.remove('invalid')})});
+
+    function validar(){
+      var ok=true, primero=null;
+      function marca(el,bad){var f=el.closest('.field');f.classList.toggle('invalid',bad);if(bad){ok=false;primero=primero||el}}
+      ['nombre','negocio','giro'].forEach(function(n){marca(form[n],!form[n].value.trim())});
+      var tel=form.whatsapp.value.replace(/[^\d]/g,'');
+      marca(form.whatsapp,tel.length<7);
+      var em=form.email.value.trim();
+      marca(form.email,!!em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em));
+      var sv=document.getElementById('campo-servicios');
+      var faltan=!servicios().length; sv.classList.toggle('invalid',faltan); if(faltan){ok=false;primero=primero||checks[0]}
+      if(primero){primero.focus({preventScroll:true});primero.closest('.field').scrollIntoView({behavior:'smooth',block:'center'})}
+      return ok;
+    }
+    form.querySelectorAll('input,select').forEach(function(el){el.addEventListener('input',function(){var f=el.closest('.field');if(f)f.classList.remove('invalid')})});
+
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      errBox.classList.remove('show');
+      if(!validar())return;
+      form.servicios.value=servicios().join(', ');
+      btn.disabled=true; btn.textContent='Enviando…';
+      var datos=new URLSearchParams(new FormData(form)).toString();
+      fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:datos})
+        .then(function(r){if(!r.ok)throw new Error(r.status)})
+        .then(function(){
+          var nombre=form.nombre.value.trim().split(' ')[0], negocio=form.negocio.value.trim();
+          var t='Hola Fusion 222, soy '+nombre+' de '+negocio+'. Acabo de llenar el formulario y quiero mi propuesta.';
+          document.getElementById('wa-gracias').href='https://wa.me/525565234119?text='+encodeURIComponent(t);
+          card.classList.add('enviado');
+          card.scrollIntoView({behavior:'smooth',block:'start'});
+          if(window.fbq){fbq('track','Lead',{content_name:'formulario',content_category:form.servicios.value})}
+          if(window.gtag){gtag('event','generate_lead',{method:'formulario'})}
+        })
+        .catch(function(){errBox.classList.add('show');btn.disabled=false;btn.textContent='Quiero mi propuesta gratis →'});
+    });
+  })();
+  </script>
+  <script src="/assets/pixel.js" defer></script>
+</body>
+</html>
