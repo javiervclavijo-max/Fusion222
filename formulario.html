@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>Pide tu propuesta gratis — Fusion 222</title>
-  <meta name="description" content="Responde 3 preguntas y en 24 horas te mandamos una propuesta gratis para tu negocio: páginas web, chatbots con IA, sistemas, marketing y perfil de Google. En español y en dólares." />
+  <meta name="description" content="Responde unas preguntas rápidas con un toque y en 24 horas te mandamos por WhatsApp una propuesta gratis para tu negocio: páginas web, chatbots con IA, sistemas, marketing y perfil de Google." />
   <meta name="theme-color" content="#14132B" />
   <meta property="og:title" content="Pide tu propuesta gratis — Fusion 222" />
-  <meta property="og:description" content="Solo 3 pasos, menos de 30 segundos. En 24 horas te mandamos tu propuesta por WhatsApp." />
+  <meta property="og:description" content="Preguntas rápidas, con un toque. Te mandamos tu propuesta por WhatsApp en 24 horas." />
   <meta property="og:image" content="https://fusion222.com/assets/fusion222-icono-app.png" />
   <meta property="og:url" content="https://fusion222.com/formulario" />
   <meta property="og:type" content="website" />
@@ -19,156 +19,220 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{--noche:#14132B;--violeta:#5B3DF5;--cian:#22D3EE;--lavanda:#A78BFA;--nube:#F5F4FF;--tx:#16161D;--muted:#5E6170;--line:#D9D6EE;--err:#E5484D;
+    :root{--noche:#14132B;--violeta:#5B3DF5;--violeta2:#7C63FF;--cian:#22D3EE;--lavanda:#A78BFA;--err:#FF6B6B;
       --fd:"Sora",system-ui,sans-serif;--ft:"Inter",system-ui,sans-serif}
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:var(--ft);color:var(--tx);background:var(--nube);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
-    header{background:var(--noche);padding:20px 16px;display:flex;justify-content:center}
-    header img{width:190px;height:auto;display:block}
-    main{width:min(560px,100% - 28px);margin:0 auto;padding:22px 0 40px}
-    .intro{text-align:center;color:var(--muted);font-size:17px;margin-bottom:18px}
-    .intro b{color:var(--tx)}
-    .card{background:#fff;border-radius:24px;box-shadow:0 18px 50px rgba(20,19,43,.10);overflow:hidden}
-    .barra{height:6px;background:#ECEAFB}
-    .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violeta),var(--cian));transition:width .35s ease}
-    form{padding:26px 22px 24px}
-    .step{border:0;display:none;animation:entra .3s ease}
-    .step.on{display:block}
-    @keyframes entra{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
-    legend{display:block;width:100%;text-align:center;font-family:var(--fd);font-weight:700;font-size:clamp(25px,6.4vw,31px);line-height:1.15;letter-spacing:-.02em;margin-bottom:24px;color:var(--noche)}
-    legend label{cursor:default}
-    .ops{display:grid;gap:12px}
-    .op input{position:absolute;opacity:0;pointer-events:none}
-    .op span{display:block;border:2px solid var(--line);border-radius:16px;padding:18px 20px;font-size:18px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s,transform .1s;user-select:none}
-    .op span:hover{border-color:var(--lavanda)}
-    .op span:active{transform:scale(.98)}
-    .op input:checked+span{border-color:var(--violeta);background:#EEEAFF;color:var(--violeta)}
-    .op input:focus-visible+span{outline:3px solid var(--cian);outline-offset:2px}
-    .lbl{display:block;font-weight:600;font-size:16px;margin:0 0 6px 2px}
-    .step input+.lbl{margin-top:14px}
+    body{font-family:var(--ft);color:#fff;background:var(--noche);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+    .glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+      background:radial-gradient(620px 620px at -12% -8%,rgba(91,61,245,.6),transparent 65%),radial-gradient(560px 560px at 112% 108%,rgba(34,211,238,.28),transparent 65%)}
+    .grid{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%)}
+    .progreso{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(255,255,255,.08);z-index:5}
+    .progreso i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violeta2),var(--cian));box-shadow:0 0 12px rgba(34,211,238,.6);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+    header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px 22px 0;width:min(680px,100%);margin:0 auto}
+    header img{width:168px;height:auto;display:block}
+    .paso{font:700 14px var(--ft);color:rgba(255,255,255,.7);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 12px}
+    main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;width:min(680px,100%);margin:0 auto;padding:26px 22px 24px}
+    .step{border:0;display:none}
+    .step.on{display:block;animation:sube .45s cubic-bezier(.2,.8,.2,1)}
+    .step.atras.on{animation:baja .45s cubic-bezier(.2,.8,.2,1)}
+    @keyframes sube{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+    @keyframes baja{from{opacity:0;transform:translateY(-28px)}to{opacity:1;transform:none}}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 12px var(--ft);letter-spacing:.16em;text-transform:uppercase;color:var(--cian);margin-bottom:14px}
+    .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(34,211,238,.14);color:var(--cian);font:700 13px var(--ft);letter-spacing:0}
+    .q{display:block;width:100%;font-family:var(--fd);font-weight:700;font-size:clamp(28px,7.4vw,42px);line-height:1.08;letter-spacing:-.03em;margin-bottom:10px}
+    .q em{font-style:normal;background:linear-gradient(90deg,var(--lavanda),var(--cian));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .ayuda{color:rgba(255,255,255,.6);font-size:16px;margin-bottom:22px;min-height:1px}
+    .ops{display:grid;gap:10px}
     .ops.dos{grid-template-columns:1fr 1fr}
-    .ops.dos .op span{display:flex;justify-content:center;align-items:center;gap:6px;white-space:nowrap;font-size:17px;padding:20px 8px}
-    .step input[type=text],.step input[type=tel]{width:100%;font:500 19px var(--ft);color:var(--tx);border:2px solid var(--line);border-radius:16px;padding:18px 18px;outline:none;background:#fff;-webkit-appearance:none}
-    .step input:focus{border-color:var(--violeta)}
-    .step.invalid input{border-color:var(--err)}
-    .err{display:none;color:var(--err);font-size:14px;margin-top:8px}
-    .step.invalid .err{display:block}
-    .btn-next{display:block;width:100%;margin-top:16px;border:0;border-radius:16px;padding:18px;font:700 18px var(--ft);background:var(--violeta);color:#fff;cursor:pointer;box-shadow:0 10px 26px rgba(91,61,245,.3)}
-    .btn-next[disabled]{opacity:.6;cursor:wait}
-    .nota{text-align:center;font-size:13px;color:var(--muted);margin-top:10px}
-    .nav{background:var(--noche);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:6px 8px}
-    .nav button{background:none;border:0;color:#fff;font-size:28px;width:58px;height:58px;border-radius:14px;cursor:pointer}
-    .nav button:disabled{opacity:.25;cursor:default}
-    .nav button:not(:disabled):hover{background:rgba(255,255,255,.08)}
-    .cont{font-family:var(--fd);font-weight:600;font-size:20px}
-    .gracias{display:none;text-align:center;padding:34px 22px 30px}
-    .gracias .ok{width:68px;height:68px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violeta),var(--cian));color:#fff;font-size:32px}
-    .gracias h2{font-family:var(--fd);font-size:27px;line-height:1.15;margin-bottom:10px;color:var(--noche)}
-    .gracias p{color:var(--muted);margin-bottom:22px;font-size:16px}
-    .btn-wa{display:block;background:#25D366;color:#0B2E17;text-decoration:none;font-weight:700;font-size:18px;padding:18px;border-radius:16px}
-    .card.enviado form,.card.enviado .nav,.card.enviado .barra{display:none}
-    .card.enviado .gracias{display:block}
-    .form-error{display:none;background:#FFECEC;color:#B42318;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+    .op{position:relative;display:block}
+    .op input{position:absolute;opacity:0;pointer-events:none}
+    .op span{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.14);font:600 17px var(--ft);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,transform .1s}
+    .op span:hover{background:rgba(255,255,255,.1);border-color:rgba(167,139,250,.6)}
+    .op span:active{transform:scale(.98)}
+    .op kbd{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.25);font:700 13px var(--ft);color:rgba(255,255,255,.75)}
+    .op .ico{font-size:22px;line-height:1;font-weight:400}
+    .op input:checked+span{background:linear-gradient(135deg,rgba(91,61,245,.6),rgba(34,211,238,.25));border-color:var(--cian)}
+    .op input:checked+span kbd{background:var(--cian);border-color:var(--cian);color:var(--noche)}
+    .op input:focus-visible+span{outline:2px solid var(--cian);outline-offset:2px}
+    .ops.dos .op span{flex-direction:column;justify-content:center;gap:6px;min-height:92px;text-align:center;font-size:16px;padding:12px 8px}
+    .ops.dos .op .ico{font-size:28px}
+    .ops.dos .op kbd{position:absolute;top:8px;left:8px;width:22px;height:22px;font-size:11px}
+    .campo{margin-bottom:22px}
+    .campo label{display:block;font:600 14px var(--ft);color:rgba(255,255,255,.6);margin-bottom:4px;letter-spacing:.02em}
+    .campo input{width:100%;background:transparent;border:0;border-bottom:2px solid rgba(255,255,255,.25);color:#fff;font:500 24px var(--ft);padding:10px 2px;outline:none;border-radius:0;transition:border-color .2s}
+    .campo input::placeholder{color:rgba(255,255,255,.28)}
+    .campo input:focus{border-color:var(--cian)}
+    .campo.mal input{border-color:var(--err)}
+    .campo .err{display:none;color:var(--err);font-size:14px;margin-top:6px}
+    .campo.mal .err{display:block}
+    .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;padding:19px;font:700 18px var(--ft);cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .2s,opacity .2s}
+    .btn:active{transform:scale(.98)}
+    .btn-main{background:linear-gradient(90deg,var(--violeta),var(--violeta2));color:#fff;box-shadow:0 14px 36px rgba(91,61,245,.45)}
+    .btn-main[disabled]{opacity:.6;cursor:wait}
+    .nota{text-align:center;font-size:13px;color:rgba(255,255,255,.5);margin-top:12px}
+    .form-error{display:none;background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.4);color:#FFC9C9;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
     .form-error.show{display:block}
-    .checks{list-style:none;margin-top:22px;display:grid;gap:8px;font-size:16px;color:var(--muted)}
-    .checks li::before{content:"✓ ";color:var(--violeta);font-weight:700}
+    .pie{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(680px,100%);margin:0 auto;padding:0 22px 22px}
+    .volver{background:none;border:0;color:rgba(255,255,255,.7);font:600 15px var(--ft);cursor:pointer;padding:10px 0;visibility:hidden}
+    .volver.ver{visibility:visible}
+    .confianza{font-size:13px;color:rgba(255,255,255,.5);text-align:right}
     .hp{position:absolute;left:-9999px}
-    footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
-    @media (prefers-reduced-motion:reduce){.step{animation:none}}
+    .gracias{display:none;text-align:center;animation:sube .5s cubic-bezier(.2,.8,.2,1)}
+    .gracias .ok{width:84px;height:84px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violeta),var(--cian));font-size:40px;box-shadow:0 0 0 10px rgba(91,61,245,.15),0 0 60px rgba(34,211,238,.35)}
+    .gracias h1{font-family:var(--fd);font-size:clamp(30px,8vw,44px);line-height:1.08;letter-spacing:-.03em;margin-bottom:14px}
+    .gracias p{color:rgba(255,255,255,.7);font-size:17px;margin:0 auto 28px;max-width:440px}
+    .btn-wa{background:#25D366;color:#06301A;box-shadow:0 14px 36px rgba(37,211,102,.3)}
+    body.enviado form,body.enviado .pie{display:none}
+    body.enviado .gracias{display:block}
+    @media (min-width:700px){main{padding-top:40px}.ops:not(.dos){grid-template-columns:1fr 1fr}.ops.dos{grid-template-columns:repeat(3,1fr)}}
+    @media (prefers-reduced-motion:reduce){.step.on,.gracias{animation:none}.progreso i{transition:none}}
   </style>
 </head>
 <body>
-  <header><a href="/usa" aria-label="Fusion 222"><img src="/assets/fusion222-horizontal-negativo.png" alt="Fusion 222"></a></header>
+  <div class="glow"></div><div class="grid"></div>
+  <div class="progreso"><i id="barra"></i></div>
+  <header>
+    <a href="/usa" aria-label="Fusion 222"><img src="/assets/fusion222-horizontal-negativo.png" alt="Fusion 222"></a>
+    <span class="paso" id="paso" aria-live="polite">1 de 7</span>
+  </header>
+
   <main>
-    <p class="intro">Pide tu <b>propuesta gratis</b> para tu negocio en EE.UU. Solo 3 pasos, menos de 30 segundos.</p>
-    <div class="card" id="card">
-      <div class="barra"><i id="barra"></i></div>
-      <form name="contacto" method="POST" action="/formulario?enviado=1" data-netlify="true" netlify-honeypot="empresa_web" novalidate>
-        <input type="hidden" name="form-name" value="contacto">
-        <input type="hidden" name="origen" value="">
-        <input type="hidden" name="campana" value="">
-        <p class="hp"><label>No llenar <input name="empresa_web" tabindex="-1" autocomplete="off"></label></p>
-<fieldset class="step" data-tipo="opcion"><legend>¿Qué necesitas?</legend><div class="ops"><label class="op"><input type="radio" name="necesidad" value="Más clientes"><span>📈 Más clientes</span></label><label class="op"><input type="radio" name="necesidad" value="Página web"><span>💻 Página web</span></label><label class="op"><input type="radio" name="necesidad" value="Chatbot para WhatsApp"><span>🤖 Chatbot para WhatsApp</span></label><label class="op"><input type="radio" name="necesidad" value="Sistema para mi negocio"><span>🗂️ Sistema para mi negocio</span></label><label class="op"><input type="radio" name="necesidad" value="Salir en Google Maps"><span>📍 Salir en Google Maps</span></label><label class="op"><input type="radio" name="necesidad" value="No sé, asesórenme"><span>🤔 No sé, asesórenme</span></label></div></fieldset>
-<fieldset class="step" data-tipo="opcion"><legend>¿Qué tipo de negocio tienes?</legend><div class="ops dos"><label class="op"><input type="radio" name="giro" value="Comida"><span>🌮 Comida</span></label><label class="op"><input type="radio" name="giro" value="Construcción"><span>🔨 Construcción</span></label><label class="op"><input type="radio" name="giro" value="Limpieza"><span>🧽 Limpieza</span></label><label class="op"><input type="radio" name="giro" value="Belleza"><span>💇 Belleza</span></label><label class="op"><input type="radio" name="giro" value="Autos"><span>🚗 Autos</span></label><label class="op"><input type="radio" name="giro" value="Otro"><span>✨ Otro</span></label></div></fieldset>
-<fieldset class="step" data-tipo="texto"><legend>¿A dónde te mandamos tu propuesta?</legend><label class="lbl" for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Ej. María"><label class="lbl" for="whatsapp">Tu WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 713 555 0123"><p class="err">Escribe tu nombre y un WhatsApp válido.</p><button type="submit" class="btn-next enviar">Quiero mi propuesta gratis</button><p class="nota">Gratis y sin compromiso. Te escribimos en menos de 24 horas.</p></fieldset>
-        <div class="form-error" id="form-error" role="alert">No se pudo enviar. Revisa tu conexión e inténtalo de nuevo, o escríbenos por WhatsApp.</div>
-      </form>
-      <div class="nav"><button type="button" id="atras" aria-label="Pregunta anterior">←</button><span class="cont" id="cont" aria-live="polite">1 de 3</span><button type="button" id="adelante" aria-label="Pregunta siguiente">→</button></div>
-      <div class="gracias" role="status" aria-live="polite">
-        <div class="ok">✓</div>
-        <h2>¡Listo! Ya recibimos tus datos.</h2>
-        <p>En menos de 24 horas te escribimos por WhatsApp con tu propuesta. Si tienes prisa, mándanos un mensaje ahora.</p>
-        <a class="btn-wa" id="wa-gracias" href="https://wa.me/525565234119?text=Hola%20Fusion%20222%2C%20acabo%20de%20llenar%20el%20formulario%20y%20quiero%20mi%20propuesta." target="_blank" rel="noopener">Escribir por WhatsApp</a>
-      </div>
-    </div>
-    <ul class="checks">
-      <li>Te atendemos 100% en español, por WhatsApp</li>
-      <li>Precios claros en dólares, sin compromiso</li>
-    </ul>
+    <form name="contacto" method="POST" action="/formulario?enviado=1" data-netlify="true" netlify-honeypot="empresa_web" novalidate>
+      <input type="hidden" name="form-name" value="contacto">
+      <input type="hidden" name="origen" value="">
+      <input type="hidden" name="campana" value="">
+      <p class="hp"><label>No llenar <input name="empresa_web" tabindex="-1" autocomplete="off"></label></p>
+
+      <fieldset class="step on" data-tipo="opcion">
+        <div class="eyebrow"><span class="num">1</span> Propuesta gratis en 24 h</div>
+        <h2 class="q">¿Qué necesita <em>tu negocio</em>?</h2>
+        <p class="ayuda">Toca una opción y pasa sola a la siguiente.</p>
+        <div class="ops "><label class="op"><input type="radio" name="necesidad" value="Más clientes"><span><kbd>A</kbd><b class="ico">📈</b>Más clientes</span></label><label class="op"><input type="radio" name="necesidad" value="Página web"><span><kbd>B</kbd><b class="ico">💻</b>Página web</span></label><label class="op"><input type="radio" name="necesidad" value="Chatbot para WhatsApp"><span><kbd>C</kbd><b class="ico">🤖</b>Chatbot para WhatsApp</span></label><label class="op"><input type="radio" name="necesidad" value="Sistema para mi negocio"><span><kbd>D</kbd><b class="ico">🗂️</b>Sistema para mi negocio</span></label><label class="op"><input type="radio" name="necesidad" value="Salir en Google Maps"><span><kbd>E</kbd><b class="ico">📍</b>Salir en Google Maps</span></label><label class="op"><input type="radio" name="necesidad" value="No sé, asesórenme"><span><kbd>F</kbd><b class="ico">💬</b>No sé, asesórenme</span></label></div>
+      </fieldset>
+      <fieldset class="step" data-tipo="opcion">
+        <div class="eyebrow"><span class="num">2</span> Tu negocio</div>
+        <h2 class="q">¿A qué se <em>dedica</em>?</h2>
+        <p class="ayuda">Así te mandamos ideas que sí le sirven.</p>
+        <div class="ops dos"><label class="op"><input type="radio" name="giro" value="Comida"><span><kbd>A</kbd><b class="ico">🌮</b>Comida</span></label><label class="op"><input type="radio" name="giro" value="Construcción"><span><kbd>B</kbd><b class="ico">🔨</b>Construcción</span></label><label class="op"><input type="radio" name="giro" value="Limpieza"><span><kbd>C</kbd><b class="ico">🧽</b>Limpieza</span></label><label class="op"><input type="radio" name="giro" value="Belleza"><span><kbd>D</kbd><b class="ico">💇</b>Belleza</span></label><label class="op"><input type="radio" name="giro" value="Autos"><span><kbd>E</kbd><b class="ico">🚗</b>Autos</span></label><label class="op"><input type="radio" name="giro" value="Otro"><span><kbd>F</kbd><b class="ico">✨</b>Otro</span></label></div>
+      </fieldset>
+      <fieldset class="step" data-tipo="opcion">
+        <div class="eyebrow"><span class="num">3</span> Ubicación</div>
+        <h2 class="q">¿En qué <em>estado</em> está?</h2>
+        <p class="ayuda">Trabajamos con negocios hispanos en todo EE.UU.</p>
+        <div class="ops dos"><label class="op"><input type="radio" name="estado" value="Texas"><span><kbd>A</kbd><b class="ico">🤠</b>Texas</span></label><label class="op"><input type="radio" name="estado" value="California"><span><kbd>B</kbd><b class="ico">🌴</b>California</span></label><label class="op"><input type="radio" name="estado" value="Florida"><span><kbd>C</kbd><b class="ico">☀️</b>Florida</span></label><label class="op"><input type="radio" name="estado" value="Nueva York"><span><kbd>D</kbd><b class="ico">🏙️</b>Nueva York</span></label><label class="op"><input type="radio" name="estado" value="Illinois"><span><kbd>E</kbd><b class="ico">🌆</b>Illinois</span></label><label class="op"><input type="radio" name="estado" value="Otro estado"><span><kbd>F</kbd><b class="ico">🇺🇸</b>Otro estado</span></label></div>
+      </fieldset>
+      <fieldset class="step" data-tipo="opcion">
+        <div class="eyebrow"><span class="num">4</span> Hoy en internet</div>
+        <h2 class="q">¿Cómo te <em>encuentran</em> tus clientes hoy?</h2>
+        <p class="ayuda">Elige la que más se parezca.</p>
+        <div class="ops "><label class="op"><input type="radio" name="presencia" value="De boca en boca"><span><kbd>A</kbd><b class="ico">🗣️</b>De boca en boca</span></label><label class="op"><input type="radio" name="presencia" value="Solo redes sociales"><span><kbd>B</kbd><b class="ico">📱</b>Solo redes sociales</span></label><label class="op"><input type="radio" name="presencia" value="Tengo página web"><span><kbd>C</kbd><b class="ico">🌐</b>Tengo página web</span></label><label class="op"><input type="radio" name="presencia" value="Estoy en Google Maps"><span><kbd>D</kbd><b class="ico">📍</b>Estoy en Google Maps</span></label><label class="op"><input type="radio" name="presencia" value="Casi no me encuentran"><span><kbd>E</kbd><b class="ico">🤷</b>Casi no me encuentran</span></label></div>
+      </fieldset>
+      <fieldset class="step" data-tipo="opcion">
+        <div class="eyebrow"><span class="num">5</span> Tiempos</div>
+        <h2 class="q">¿Cuándo quieres <em>empezar</em>?</h2>
+        <p class="ayuda"></p>
+        <div class="ops "><label class="op"><input type="radio" name="cuando" value="Lo antes posible"><span><kbd>A</kbd><b class="ico">⚡</b>Lo antes posible</span></label><label class="op"><input type="radio" name="cuando" value="Este mes"><span><kbd>B</kbd><b class="ico">📅</b>Este mes</span></label><label class="op"><input type="radio" name="cuando" value="En unos meses"><span><kbd>C</kbd><b class="ico">🗓️</b>En unos meses</span></label><label class="op"><input type="radio" name="cuando" value="Solo estoy viendo precios"><span><kbd>D</kbd><b class="ico">👀</b>Solo estoy viendo precios</span></label></div>
+      </fieldset>
+      <fieldset class="step" data-tipo="opcion">
+        <div class="eyebrow"><span class="num">6</span> Inversión</div>
+        <h2 class="q">¿Cuánto te gustaría <em>invertir</em>?</h2>
+        <p class="ayuda">Precios en dólares. Te damos opciones para cada caso.</p>
+        <div class="ops "><label class="op"><input type="radio" name="presupuesto" value="Menos de $300"><span><kbd>A</kbd><b class="ico">💵</b>Menos de $300</span></label><label class="op"><input type="radio" name="presupuesto" value="$300 a $800"><span><kbd>B</kbd><b class="ico">💰</b>$300 a $800</span></label><label class="op"><input type="radio" name="presupuesto" value="Más de $800"><span><kbd>C</kbd><b class="ico">🏆</b>Más de $800</span></label><label class="op"><input type="radio" name="presupuesto" value="Todavía no sé"><span><kbd>D</kbd><b class="ico">🤔</b>Todavía no sé</span></label></div>
+      </fieldset>
+
+
+      <fieldset class="step" data-tipo="texto">
+        <div class="eyebrow"><span class="num">7</span> Último paso</div>
+        <h2 class="q">¿A dónde te mandamos <em>tu propuesta</em>?</h2>
+        <p class="ayuda">Te escribimos por WhatsApp en menos de 24 horas.</p>
+        <div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="María" enterkeyhint="next"><p class="err">Escribe tu nombre.</p></div>
+        <div class="campo"><label for="whatsapp">Tu WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(713) 555-0123" enterkeyhint="send"><p class="err">Escribe un número de 10 dígitos.</p></div>
+        <button type="submit" class="btn btn-main enviar">Recibir mi propuesta gratis →</button>
+        <p class="nota">🔒 Gratis y sin compromiso. No compartimos tus datos.</p>
+        <div class="form-error" id="form-error" role="alert">No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.</div>
+      </fieldset>
+    </form>
+
+    <section class="gracias" role="status" aria-live="polite">
+      <div class="ok">✓</div>
+      <h1 id="gracias-titulo">¡Listo! Ya tenemos tus datos.</h1>
+      <p>En menos de 24 horas te escribimos por WhatsApp con tu propuesta. Si tienes prisa, escríbenos ahora.</p>
+      <a class="btn btn-wa" id="wa-gracias" href="https://wa.me/525565234119?text=Hola%20Fusion%20222%2C%20acabo%20de%20llenar%20el%20formulario%20y%20quiero%20mi%20propuesta." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </section>
   </main>
-  <footer>© 2026 Fusion 222 · fusion222.com</footer>
+
+  <div class="pie">
+    <button type="button" class="volver" id="volver">← Atrás</button>
+    <span class="confianza">💬 En español · 💵 Precios en dólares</span>
+  </div>
 
   <script>
   (function(){
-    var form=document.querySelector('form[name=contacto]'),card=document.getElementById('card');
+    var form=document.querySelector('form[name=contacto]');
     var pasos=[].slice.call(form.querySelectorAll('.step')),total=pasos.length,i=0;
-    var atras=document.getElementById('atras'),adelante=document.getElementById('adelante');
-    var cont=document.getElementById('cont'),barra=document.getElementById('barra'),errBox=document.getElementById('form-error');
+    var volver=document.getElementById('volver'),paso=document.getElementById('paso'),barra=document.getElementById('barra'),errBox=document.getElementById('form-error');
     var qs=new URLSearchParams(location.search);
-    if(qs.get('enviado')==='1')card.classList.add('enviado');
+    if(qs.get('enviado')==='1')document.body.classList.add('enviado');
 
     var src=qs.get('utm_source'),med=qs.get('utm_medium'),camp=qs.get('utm_campaign');
     try{if(src){sessionStorage.setItem('f222_utm',JSON.stringify({s:src,m:med,c:camp}))}else{var g=JSON.parse(sessionStorage.getItem('f222_utm')||'null');if(g){src=g.s;med=g.m;camp=g.c}}}catch(e){}
     form.origen.value=src?(src+(med?' / '+med:'')):(document.referrer?('referido: '+document.referrer):'directo');
     form.campana.value=camp||'';
 
-    function respondido(p){
-      if(p.dataset.tipo==='opcion')return !!p.querySelector('input:checked');
-      return [].every.call(p.querySelectorAll('input'),function(x){var v=x.value.trim();return x.type==='tel'?v.replace(/\D/g,'').length>=10:v.length>0});
+    function mostrar(n,haciaAtras){
+      i=n;
+      pasos.forEach(function(p,k){p.classList.toggle('on',k===i);p.classList.toggle('atras',!!haciaAtras)});
+      paso.textContent=(i+1)+' de '+total;
+      barra.style.width=(i/total*100)+'%';
+      volver.classList.toggle('ver',i>0);
+      scrollTo({top:0,behavior:'smooth'});
+      var inp=pasos[i].querySelector('input[type=text]');
+      if(inp&&matchMedia('(pointer:fine)').matches)setTimeout(function(){inp.focus()},300);
     }
-    function mostrar(n){
-      i=Math.max(0,Math.min(total-1,n));
-      pasos.forEach(function(p,k){p.classList.toggle('on',k===i)});
-      cont.textContent=(i+1)+' de '+total;
-      barra.style.width=((i)/total*100)+'%';
-      atras.disabled=i===0;
-      adelante.disabled=i===total-1||!respondido(pasos[i]);
-      var inp=pasos[i].querySelector('input[type=text],input[type=tel]');
-      if(inp)setTimeout(function(){inp.focus({preventScroll:true})},50);
-      if(card.getBoundingClientRect().top<0)card.scrollIntoView({behavior:'smooth'});
-    }
-    function siguiente(){
-      var p=pasos[i];
-      if(!respondido(p)){p.classList.add('invalid');return}
-      p.classList.remove('invalid');mostrar(i+1);
-    }
-    pasos.forEach(function(p){
-      if(p.dataset.tipo==='opcion'){
-        p.querySelectorAll('input').forEach(function(r){r.addEventListener('change',function(){adelante.disabled=false;setTimeout(siguiente,220)})});
-      }else{
-        p.querySelectorAll('input').forEach(function(inp){inp.addEventListener('input',function(){p.classList.remove('invalid')})});
-        var b=p.querySelector('button[type=button]');if(b)b.addEventListener('click',siguiente);
-      }
+    pasos.forEach(function(p,k){
+      p.querySelectorAll('input[type=radio]').forEach(function(r){
+        r.addEventListener('change',function(){setTimeout(function(){if(i===k)mostrar(k+1)},260)});
+        r.parentNode.addEventListener('click',function(){if(r.checked&&i===k)setTimeout(function(){if(i===k)mostrar(k+1)},260)});
+      });
     });
-    atras.addEventListener('click',function(){mostrar(i-1)});
-    adelante.addEventListener('click',siguiente);
+    volver.addEventListener('click',function(){if(i>0)mostrar(i-1,true)});
+
+    document.addEventListener('keydown',function(e){
+      if(e.target.tagName==='INPUT'&&e.target.type!=='radio')return;
+      var idx='abcdef'.indexOf((e.key||'').toLowerCase());
+      var ops=pasos[i].querySelectorAll('input[type=radio]');
+      if(idx>-1&&ops[idx]){ops[idx].checked=true;ops[idx].dispatchEvent(new Event('change'))}
+    });
+
+    var nombre=form.nombre,tel=form.whatsapp;
+    nombre.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();tel.focus()}});
+    [nombre,tel].forEach(function(x){x.addEventListener('input',function(){x.parentNode.classList.remove('mal')})});
+    tel.addEventListener('blur',function(){
+      if(tel.value.trim().charAt(0)==='+')return;
+      var d=tel.value.replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);
+      if(d.length===10)tel.value='('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6);
+    });
 
     form.addEventListener('submit',function(e){
       e.preventDefault();errBox.classList.remove('show');
-      var p=pasos[i];if(!respondido(p)){p.classList.add('invalid');return}
-      for(var k=0;k<total;k++){if(!respondido(pasos[k])){mostrar(k);pasos[k].classList.add('invalid');return}}
+      for(var k=0;k<total-1;k++){if(!pasos[k].querySelector('input:checked')){mostrar(k,true);return}}
+      var okN=nombre.value.trim().length>0,okT=tel.value.replace(/\D/g,'').length>=10;
+      nombre.parentNode.classList.toggle('mal',!okN);tel.parentNode.classList.toggle('mal',!okT);
+      if(!okN){nombre.focus();return} if(!okT){tel.focus();return}
       var btn=form.querySelector('.enviar');btn.disabled=true;btn.textContent='Enviando…';
       fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
         .then(function(r){if(!r.ok)throw new Error(r.status)})
         .then(function(){
-          var t='Hola Fusion 222, soy '+form.nombre.value.trim()+'. Acabo de llenar el formulario y quiero mi propuesta.';
+          var n=nombre.value.trim().split(' ')[0];
+          document.getElementById('gracias-titulo').textContent='¡Listo, '+n+'! Ya tenemos tus datos.';
+          var t='Hola Fusion 222, soy '+nombre.value.trim()+'. Acabo de llenar el formulario y quiero mi propuesta ('+form.necesidad.value+').';
           document.getElementById('wa-gracias').href='https://wa.me/525565234119?text='+encodeURIComponent(t);
-          card.classList.add('enviado');card.scrollIntoView({behavior:'smooth'});
-          if(window.fbq)fbq('track','Lead',{content_name:'formulario',content_category:(form.necesidad.value||'')});
+          barra.style.width='100%';paso.textContent='✓ Enviado';
+          document.body.classList.add('enviado');scrollTo({top:0});
+          if(window.fbq)fbq('track','Lead',{content_name:'formulario',content_category:form.necesidad.value});
         })
-        .catch(function(){errBox.classList.add('show');btn.disabled=false;btn.textContent='Quiero mi propuesta gratis'});
+        .catch(function(){errBox.classList.add('show');btn.disabled=false;btn.textContent='Recibir mi propuesta gratis →'});
     });
-    mostrar(0);
   })();
   </script>
   <script src="/assets/pixel.js" defer></script>
