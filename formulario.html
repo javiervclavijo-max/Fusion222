@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>Pide tu propuesta gratis — Fusion 222</title>
-  <meta name="description" content="Responde 9 preguntas rápidas y en 24 horas te mandamos una propuesta gratis para tu negocio: páginas web, chatbots con IA, sistemas, marketing y perfil de Google. En español y en dólares." />
+  <meta name="description" content="Responde 3 preguntas y en 24 horas te mandamos una propuesta gratis para tu negocio: páginas web, chatbots con IA, sistemas, marketing y perfil de Google. En español y en dólares." />
   <meta name="theme-color" content="#14132B" />
   <meta property="og:title" content="Pide tu propuesta gratis — Fusion 222" />
-  <meta property="og:description" content="9 preguntas rápidas, como 1 minuto. En 24 horas te mandamos tu propuesta por WhatsApp." />
+  <meta property="og:description" content="Solo 3 pasos, menos de 30 segundos. En 24 horas te mandamos tu propuesta por WhatsApp." />
   <meta property="og:image" content="https://fusion222.com/assets/fusion222-icono-app.png" />
   <meta property="og:url" content="https://fusion222.com/formulario" />
   <meta property="og:type" content="website" />
@@ -44,6 +44,10 @@
     .op span:active{transform:scale(.98)}
     .op input:checked+span{border-color:var(--violeta);background:#EEEAFF;color:var(--violeta)}
     .op input:focus-visible+span{outline:3px solid var(--cian);outline-offset:2px}
+    .lbl{display:block;font-weight:600;font-size:16px;margin:0 0 6px 2px}
+    .step input+.lbl{margin-top:14px}
+    .ops.dos{grid-template-columns:1fr 1fr}
+    .ops.dos .op span{display:flex;justify-content:center;align-items:center;gap:6px;white-space:nowrap;font-size:17px;padding:20px 8px}
     .step input[type=text],.step input[type=tel]{width:100%;font:500 19px var(--ft);color:var(--tx);border:2px solid var(--line);border-radius:16px;padding:18px 18px;outline:none;background:#fff;-webkit-appearance:none}
     .step input:focus{border-color:var(--violeta)}
     .step.invalid input{border-color:var(--err)}
@@ -76,7 +80,7 @@
 <body>
   <header><a href="/usa" aria-label="Fusion 222"><img src="/assets/fusion222-horizontal-negativo.png" alt="Fusion 222"></a></header>
   <main>
-    <p class="intro">Pide tu <b>propuesta gratis</b> para tu negocio en EE.UU. 9 preguntas rápidas, como 1 minuto.</p>
+    <p class="intro">Pide tu <b>propuesta gratis</b> para tu negocio en EE.UU. Solo 3 pasos, menos de 30 segundos.</p>
     <div class="card" id="card">
       <div class="barra"><i id="barra"></i></div>
       <form name="contacto" method="POST" action="/formulario?enviado=1" data-netlify="true" netlify-honeypot="empresa_web" novalidate>
@@ -84,21 +88,15 @@
         <input type="hidden" name="origen" value="">
         <input type="hidden" name="campana" value="">
         <p class="hp"><label>No llenar <input name="empresa_web" tabindex="-1" autocomplete="off"></label></p>
-<fieldset class="step" data-tipo="opcion"><legend>¿Qué necesita tu negocio?</legend><div class="ops"><label class="op"><input type="radio" name="necesidad" value="Conseguir más clientes"><span>Conseguir más clientes</span></label><label class="op"><input type="radio" name="necesidad" value="Una página web"><span>Una página web</span></label><label class="op"><input type="radio" name="necesidad" value="Un chatbot que conteste WhatsApp"><span>Un chatbot que conteste WhatsApp</span></label><label class="op"><input type="radio" name="necesidad" value="Un sistema para organizarme"><span>Un sistema para organizarme</span></label><label class="op"><input type="radio" name="necesidad" value="Aparecer en Google Maps"><span>Aparecer en Google Maps</span></label><label class="op"><input type="radio" name="necesidad" value="No sé, quiero que me asesoren"><span>No sé, quiero que me asesoren</span></label></div></fieldset>
-<fieldset class="step" data-tipo="opcion"><legend>¿A qué se dedica tu negocio?</legend><div class="ops"><label class="op"><input type="radio" name="giro" value="Restaurante o comida"><span>Restaurante o comida</span></label><label class="op"><input type="radio" name="giro" value="Construcción o remodelación"><span>Construcción o remodelación</span></label><label class="op"><input type="radio" name="giro" value="Limpieza"><span>Limpieza</span></label><label class="op"><input type="radio" name="giro" value="Belleza, salón o barbería"><span>Belleza, salón o barbería</span></label><label class="op"><input type="radio" name="giro" value="Taller o autos"><span>Taller o autos</span></label><label class="op"><input type="radio" name="giro" value="Bienes raíces o seguros"><span>Bienes raíces o seguros</span></label><label class="op"><input type="radio" name="giro" value="Otro"><span>Otro</span></label></div></fieldset>
-<fieldset class="step" data-tipo="opcion"><legend>¿Tu negocio ya tiene página web?</legend><div class="ops"><label class="op"><input type="radio" name="tiene_web" value="Sí, y funciona bien"><span>Sí, y funciona bien</span></label><label class="op"><input type="radio" name="tiene_web" value="Sí, pero no me trae clientes"><span>Sí, pero no me trae clientes</span></label><label class="op"><input type="radio" name="tiene_web" value="No tengo"><span>No tengo</span></label></div></fieldset>
-<fieldset class="step" data-tipo="opcion"><legend>¿Cuándo te gustaría empezar?</legend><div class="ops"><label class="op"><input type="radio" name="cuando" value="Lo antes posible"><span>Lo antes posible</span></label><label class="op"><input type="radio" name="cuando" value="Este mes"><span>Este mes</span></label><label class="op"><input type="radio" name="cuando" value="En los próximos meses"><span>En los próximos meses</span></label><label class="op"><input type="radio" name="cuando" value="Solo estoy cotizando"><span>Solo estoy cotizando</span></label></div></fieldset>
-<fieldset class="step" data-tipo="opcion"><legend>¿Cuánto te gustaría invertir?</legend><div class="ops"><label class="op"><input type="radio" name="presupuesto" value="Menos de $300 USD"><span>Menos de $300 USD</span></label><label class="op"><input type="radio" name="presupuesto" value="Entre $300 y $800 USD"><span>Entre $300 y $800 USD</span></label><label class="op"><input type="radio" name="presupuesto" value="Más de $800 USD"><span>Más de $800 USD</span></label><label class="op"><input type="radio" name="presupuesto" value="Todavía no sé"><span>Todavía no sé</span></label></div></fieldset>
-<fieldset class="step" data-tipo="texto"><legend><label for="estado">¿En qué ciudad y estado está tu negocio?</label></legend><input id="estado" name="estado" type="text" autocomplete="address-level2" placeholder="Ej. Houston, TX"><p class="err">Escribe una respuesta para seguir.</p><button type="button" class="btn-next">Siguiente →</button></fieldset>
-<fieldset class="step" data-tipo="texto"><legend><label for="negocio">¿Cómo se llama tu negocio?</label></legend><input id="negocio" name="negocio" type="text" autocomplete="organization" placeholder="Ej. Taquería El Sol"><p class="err">Escribe una respuesta para seguir.</p><button type="button" class="btn-next">Siguiente →</button></fieldset>
-<fieldset class="step" data-tipo="texto"><legend><label for="nombre">¿Cuál es tu nombre?</label></legend><input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Ej. María López"><p class="err">Escribe una respuesta para seguir.</p><button type="button" class="btn-next">Siguiente →</button></fieldset>
-<fieldset class="step" data-tipo="texto"><legend><label for="whatsapp">¿A qué WhatsApp te mandamos tu propuesta?</label></legend><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. +1 713 555 0123"><p class="err">Escribe una respuesta para seguir.</p><button type="submit" class="btn-next enviar">Quiero mi propuesta gratis</button><p class="nota">Te escribimos en menos de 24 horas. Sin compromiso.</p></fieldset>
+<fieldset class="step" data-tipo="opcion"><legend>¿Qué necesitas?</legend><div class="ops"><label class="op"><input type="radio" name="necesidad" value="Más clientes"><span>📈 Más clientes</span></label><label class="op"><input type="radio" name="necesidad" value="Página web"><span>💻 Página web</span></label><label class="op"><input type="radio" name="necesidad" value="Chatbot para WhatsApp"><span>🤖 Chatbot para WhatsApp</span></label><label class="op"><input type="radio" name="necesidad" value="Sistema para mi negocio"><span>🗂️ Sistema para mi negocio</span></label><label class="op"><input type="radio" name="necesidad" value="Salir en Google Maps"><span>📍 Salir en Google Maps</span></label><label class="op"><input type="radio" name="necesidad" value="No sé, asesórenme"><span>🤔 No sé, asesórenme</span></label></div></fieldset>
+<fieldset class="step" data-tipo="opcion"><legend>¿Qué tipo de negocio tienes?</legend><div class="ops dos"><label class="op"><input type="radio" name="giro" value="Comida"><span>🌮 Comida</span></label><label class="op"><input type="radio" name="giro" value="Construcción"><span>🔨 Construcción</span></label><label class="op"><input type="radio" name="giro" value="Limpieza"><span>🧽 Limpieza</span></label><label class="op"><input type="radio" name="giro" value="Belleza"><span>💇 Belleza</span></label><label class="op"><input type="radio" name="giro" value="Autos"><span>🚗 Autos</span></label><label class="op"><input type="radio" name="giro" value="Otro"><span>✨ Otro</span></label></div></fieldset>
+<fieldset class="step" data-tipo="texto"><legend>¿A dónde te mandamos tu propuesta?</legend><label class="lbl" for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Ej. María"><label class="lbl" for="whatsapp">Tu WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 713 555 0123"><p class="err">Escribe tu nombre y un WhatsApp válido.</p><button type="submit" class="btn-next enviar">Quiero mi propuesta gratis</button><p class="nota">Gratis y sin compromiso. Te escribimos en menos de 24 horas.</p></fieldset>
         <div class="form-error" id="form-error" role="alert">No se pudo enviar. Revisa tu conexión e inténtalo de nuevo, o escríbenos por WhatsApp.</div>
       </form>
-      <div class="nav"><button type="button" id="atras" aria-label="Pregunta anterior">←</button><span class="cont" id="cont" aria-live="polite">1 de 9</span><button type="button" id="adelante" aria-label="Pregunta siguiente">→</button></div>
+      <div class="nav"><button type="button" id="atras" aria-label="Pregunta anterior">←</button><span class="cont" id="cont" aria-live="polite">1 de 3</span><button type="button" id="adelante" aria-label="Pregunta siguiente">→</button></div>
       <div class="gracias" role="status" aria-live="polite">
         <div class="ok">✓</div>
-        <h2>¡Listo! Ya recibimos tus respuestas.</h2>
+        <h2>¡Listo! Ya recibimos tus datos.</h2>
         <p>En menos de 24 horas te escribimos por WhatsApp con tu propuesta. Si tienes prisa, mándanos un mensaje ahora.</p>
         <a class="btn-wa" id="wa-gracias" href="https://wa.me/525565234119?text=Hola%20Fusion%20222%2C%20acabo%20de%20llenar%20el%20formulario%20y%20quiero%20mi%20propuesta." target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
@@ -126,9 +124,7 @@
 
     function respondido(p){
       if(p.dataset.tipo==='opcion')return !!p.querySelector('input:checked');
-      var v=p.querySelector('input').value.trim();
-      if(p.querySelector('input').type==='tel')return v.replace(/\D/g,'').length>=7;
-      return v.length>0;
+      return [].every.call(p.querySelectorAll('input'),function(x){var v=x.value.trim();return x.type==='tel'?v.replace(/\D/g,'').length>=10:v.length>0});
     }
     function mostrar(n){
       i=Math.max(0,Math.min(total-1,n));
@@ -150,9 +146,7 @@
       if(p.dataset.tipo==='opcion'){
         p.querySelectorAll('input').forEach(function(r){r.addEventListener('change',function(){adelante.disabled=false;setTimeout(siguiente,220)})});
       }else{
-        var inp=p.querySelector('input');
-        inp.addEventListener('input',function(){p.classList.remove('invalid');adelante.disabled=i===total-1||!respondido(p)});
-        inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&i<total-1){e.preventDefault();siguiente()}});
+        p.querySelectorAll('input').forEach(function(inp){inp.addEventListener('input',function(){p.classList.remove('invalid')})});
         var b=p.querySelector('button[type=button]');if(b)b.addEventListener('click',siguiente);
       }
     });
@@ -167,7 +161,7 @@
       fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
         .then(function(r){if(!r.ok)throw new Error(r.status)})
         .then(function(){
-          var t='Hola Fusion 222, soy '+form.nombre.value.trim()+' de '+form.negocio.value.trim()+'. Acabo de llenar el formulario y quiero mi propuesta.';
+          var t='Hola Fusion 222, soy '+form.nombre.value.trim()+'. Acabo de llenar el formulario y quiero mi propuesta.';
           document.getElementById('wa-gracias').href='https://wa.me/525565234119?text='+encodeURIComponent(t);
           card.classList.add('enviado');card.scrollIntoView({behavior:'smooth'});
           if(window.fbq)fbq('track','Lead',{content_name:'formulario',content_category:(form.necesidad.value||'')});
