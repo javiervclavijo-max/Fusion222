@@ -12,7 +12,7 @@
     usa ? {
       id: 'servicios', chip: '¿Qué hacen?',
       claves: ['que hacen', 'servicio', 'ofrecen', 'hacen', 'crm', 'sistema', 'web', 'pagina', 'marketing', 'anuncio', 'publicidad', 'campana', 'google', 'maps', 'redes', 'instagram', 'facebook', 'restaurante', 'uber', 'doordash', 'grubhub', 'pedidos'],
-      txt: 'Posicionamos tu negocio en EE.UU. como una gran marca:<br>• <b>Sitio web</b> profesional<br>• <b>Marketing digital</b>: campañas en Instagram, Facebook y Google<br>• <b>Manejo de redes sociales</b><br>• <b>Perfil de Google</b> para aparecer en Google Maps<br>• <b>CRM a la medida</b><br>• Para restaurantes: alta en <b>Uber Eats, DoorDash, Grubhub</b> y más'
+      txt: 'Posicionamos tu negocio en EE.UU. como una gran marca:<br>• <b>Sitio web</b> profesional<br>• <b>Marketing digital</b>: campañas en Instagram, Facebook y Google<br>• <b>Manejo de redes sociales</b><br>• <b>Perfil de Google</b> para aparecer en Google Maps<br>• <b>Chatbots con IA</b> para WhatsApp, Facebook e Instagram<br>• <b>CRM a la medida</b><br>• Para restaurantes: alta en <b>Uber Eats, DoorDash, Grubhub</b> y más'
     } : {
       id: 'servicios', chip: '¿Qué hacen?',
       claves: ['que hacen', 'servicio', 'ofrecen', 'hacen', 'crm', 'sistema', 'app', 'aplicacion', 'marketing', 'anuncio', 'publicidad', 'campana', 'google', 'maps'],
@@ -74,7 +74,7 @@
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const waLink = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
   const saludo = usa
-    ? '¡Hola! 👋 Soy el asistente de Fusion 222. Posicionamos negocios hispanos en EE.UU. con web, marketing, redes, Google y CRM. ¿En qué te ayudo?'
+    ? '¡Hola! 👋 Soy el asistente de Fusion 222. Posicionamos negocios hispanos en EE.UU. con web, marketing, redes, Google, chatbots y CRM. ¿En qué te ayudo?'
     : '¡Hola! 👋 Soy el asistente de Fusion 222. Te ayudo con tus dudas sobre sistemas, CRM, páginas web y más. ¿Qué te gustaría saber?';
 
   // ---------- Estilos ----------
