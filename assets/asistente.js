@@ -9,15 +9,20 @@
   // ---------- Base de respuestas ----------
   // claves: palabras que activan la respuesta (sin acentos, en minúsculas)
   const R = [
-    {
+    usa ? {
+      id: 'servicios', chip: '¿Qué hacen?',
+      claves: ['que hacen', 'servicio', 'ofrecen', 'hacen', 'crm', 'sistema', 'web', 'pagina', 'marketing', 'anuncio', 'publicidad', 'campana', 'google', 'maps', 'redes', 'instagram', 'facebook', 'restaurante', 'uber', 'doordash', 'grubhub', 'pedidos'],
+      txt: 'Posicionamos tu negocio en EE.UU. como una gran marca:<br>• <b>Sitio web</b> profesional<br>• <b>Marketing digital</b>: campañas en Instagram, Facebook y Google<br>• <b>Manejo de redes sociales</b><br>• <b>Perfil de Google</b> para aparecer en Google Maps<br>• <b>Chatbots con IA</b> para WhatsApp, Facebook e Instagram<br>• <b>CRM a la medida</b><br>• Para restaurantes: alta en <b>Uber Eats, DoorDash, Grubhub</b> y más'
+    } : {
       id: 'servicios', chip: '¿Qué hacen?',
       claves: ['que hacen', 'servicio', 'ofrecen', 'hacen', 'crm', 'sistema', 'app', 'aplicacion', 'marketing', 'anuncio', 'publicidad', 'campana', 'google', 'maps'],
       txt: 'Somos tu equipo digital completo:<br>• <b>CRM y sistemas a la medida</b> para clientes, ventas, cobranza e inventario<br>• <b>Chatbots con IA</b> de WhatsApp, Facebook e Instagram<br>• <b>Marketing digital</b>: campañas en Instagram, Facebook y Google<br>• <b>Perfil de Google</b> para aparecer en Google Maps<br>• <b>Páginas web y landings</b><br>• <b>Tiendas en línea</b> con pagos<br>• <b>Automatizaciones</b>: recordatorios de pago, reportes y respaldos<br>• <b>Identidad de marca</b>: logo, colores y manual'
     },
     usa ? {
       id: 'precios', chip: 'Precios',
-      claves: ['precio', 'cuesta', 'costo', 'cuanto', 'cobran', 'tarifa', 'dolar', 'usd'],
-      txt: 'Precios de arranque en dólares:<br>• Negocio digital completo: <b>desde $990 USD</b> + $349/mes<br>• Marketing digital: <b>desde $290 USD/mes</b> + anuncios<br>• Chatbot con IA: <b>$290 USD</b> + $49/mes<br>• Perfil de Google: <b>$190 USD</b><br>• Página web: <b>desde $390 USD</b><br>• Tienda en línea: <b>desde $890 USD</b><br>• CRM o sistema: <b>desde $1,490 USD</b><br>• Automatizaciones: <b>desde $190 USD</b><br><br>Te damos el precio exacto después de un cuestionario corto.'
+      claves: ['precio', 'cuesta', 'costo', 'cuanto', 'cobran', 'tarifa', 'dolar', 'usd', 'cotiza'],
+      txt: 'Cada negocio es diferente, así que <b>cotizamos tu proyecto gratis</b>. Escríbenos por WhatsApp y te mandamos una propuesta a tu medida, sin compromiso.',
+      wa: true
     } : {
       id: 'precios', chip: 'Precios',
       claves: ['precio', 'cuesta', 'costo', 'cuanto', 'cobran', 'tarifa'],
@@ -36,7 +41,7 @@
     usa ? {
       id: 'pagos', chip: 'Formas de pago',
       claves: ['pago', 'pagar', 'paypal', 'stripe', 'wise', 'tarjeta', 'transferencia', 'anticipo'],
-      txt: 'Aceptamos tarjeta (Stripe), PayPal, Wise y transferencia en dólares. Normalmente es <b>50% para iniciar y 50% al entregar</b>.'
+      txt: 'Aceptamos tarjeta (Stripe), PayPal, Wise y transferencia. Normalmente es <b>50% para iniciar y 50% al entregar</b>.'
     } : {
       id: 'pagos', chip: 'Formas de pago',
       claves: ['pago', 'pagar', 'tarjeta', 'transferencia', 'anticipo', 'factura'],
@@ -69,7 +74,7 @@
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const waLink = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
   const saludo = usa
-    ? '¡Hola! 👋 Soy el asistente de Fusion 222. Ayudamos a negocios hispanos en EE.UU. con chatbots, páginas web y sistemas. ¿En qué te ayudo?'
+    ? '¡Hola! 👋 Soy el asistente de Fusion 222. Posicionamos negocios hispanos en EE.UU. con web, marketing, redes, Google, chatbots y CRM. ¿En qué te ayudo?'
     : '¡Hola! 👋 Soy el asistente de Fusion 222. Te ayudo con tus dudas sobre sistemas, CRM, páginas web y más. ¿Qué te gustaría saber?';
 
   // ---------- Estilos ----------
